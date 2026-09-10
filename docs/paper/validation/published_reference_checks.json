@@ -1,0 +1,178 @@
+[
+  {
+    "name": "cot_official",
+    "url": "https://papers.nips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html",
+    "status": 200,
+    "title": [
+      "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+    ],
+    "metadata": [
+      [
+        "title",
+        "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+      ],
+      [
+        "author",
+        "Wei, Jason"
+      ],
+      [
+        "author",
+        "Wang, Xuezhi"
+      ],
+      [
+        "author",
+        "Schuurmans, Dale"
+      ],
+      [
+        "author",
+        "Bosma, Maarten"
+      ],
+      [
+        "author",
+        "ichter, brian"
+      ],
+      [
+        "author",
+        "Xia, Fei"
+      ],
+      [
+        "author",
+        "Chi, Ed"
+      ],
+      [
+        "author",
+        "Le, Quoc V"
+      ],
+      [
+        "author",
+        "Zhou, Denny"
+      ],
+      [
+        "journal_title",
+        "Advances in Neural Information Processing Systems"
+      ],
+      [
+        "volume",
+        "35"
+      ],
+      [
+        "doi",
+        "10.52202/068431-1800"
+      ],
+      [
+        "firstpage",
+        "24824"
+      ],
+      [
+        "lastpage",
+        "24837"
+      ],
+      [
+        "pdf_url",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf"
+      ],
+      [
+        "publication_date",
+        "2022-12-06"
+      ]
+    ]
+  },
+  {
+    "name": "reflexion_official",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+    "status": 200,
+    "title": [
+      "Reflexion: language agents with verbal reinforcement learning"
+    ],
+    "metadata": [
+      [
+        "title",
+        "Reflexion: language agents with verbal reinforcement learning"
+      ],
+      [
+        "author",
+        "Shinn, Noah"
+      ],
+      [
+        "author",
+        "Cassano, Federico"
+      ],
+      [
+        "author",
+        "Gopinath, Ashwin"
+      ],
+      [
+        "author",
+        "Narasimhan, Karthik"
+      ],
+      [
+        "author",
+        "Yao, Shunyu"
+      ],
+      [
+        "journal_title",
+        "Advances in Neural Information Processing Systems"
+      ],
+      [
+        "volume",
+        "36"
+      ],
+      [
+        "doi",
+        "10.52202/075280-0377"
+      ],
+      [
+        "firstpage",
+        "8634"
+      ],
+      [
+        "lastpage",
+        "8652"
+      ],
+      [
+        "pdf_url",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf"
+      ],
+      [
+        "publication_date",
+        "2023-12-15"
+      ]
+    ]
+  },
+  {
+    "name": "react_official",
+    "url": "https://openreview.net/forum?id=WE_vluYUL-X",
+    "status": 200,
+    "title": [
+      "Verifying your browser | OpenReview"
+    ],
+    "metadata": []
+  },
+  {
+    "name": "coala_official",
+    "url": "https://openreview.net/forum?id=1i6ZCvflQJ",
+    "status": 200,
+    "title": [
+      "Verifying your browser | OpenReview"
+    ],
+    "metadata": []
+  },
+  {
+    "name": "voyager_official",
+    "url": "https://openreview.net/forum?id=ehfRiF0R3a",
+    "status": 200,
+    "title": [
+      "Verifying your browser | OpenReview"
+    ],
+    "metadata": []
+  },
+  {
+    "name": "autogen_official",
+    "url": "https://openreview.net/forum?id=uAjxFFing2",
+    "status": 200,
+    "title": [
+      "Verifying your browser | OpenReview"
+    ],
+    "metadata": []
+  }
+]

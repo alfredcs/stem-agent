@@ -1,0 +1,32 @@
+
+> stem-agent@0.1.1 build
+> npm run build --workspaces && tsc -b tsconfig.json
+
+
+> @stem-agent/shared@0.1.1 build
+> tsc
+
+
+> @stem-agent/mcp-integration@0.1.1 build
+> tsc
+
+
+> @stem-agent/memory-system@0.1.1 build
+> tsc
+
+
+> @stem-agent/agent-core@0.1.1 build
+> tsc
+
+
+> @stem-agent/standard-interface@0.1.1 build
+> tsc
+
+
+> @stem-agent/caller-layer@0.1.1 build
+> tsc
+
+
+> @stem-agent/mcp-server@0.1.1 build
+> tsc
+

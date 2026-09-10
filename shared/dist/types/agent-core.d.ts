@@ -25,8 +25,6 @@ export declare const PerceptionResultSchema: z.ZodObject<{
     requiresClarification: z.ZodDefault<z.ZodBoolean>;
     detectedLanguage: z.ZodDefault<z.ZodString>;
 }, "strip", z.ZodTypeAny, {
-    metadata: Record<string, unknown>;
-    context: Record<string, unknown>;
     intent: string;
     complexity: "simple" | "medium" | "complex";
     urgency: "medium" | "low" | "high";
@@ -36,6 +34,8 @@ export declare const PerceptionResultSchema: z.ZodObject<{
         value?: unknown;
     }[];
     callerStyleSignals: Record<string, number>;
+    context: Record<string, unknown>;
+    metadata: Record<string, unknown>;
     sentiment: "positive" | "neutral" | "negative";
     ambiguityScore: number;
     requiresClarification: boolean;
@@ -44,8 +44,6 @@ export declare const PerceptionResultSchema: z.ZodObject<{
 }, {
     intent: string;
     complexity: "simple" | "medium" | "complex";
-    metadata?: Record<string, unknown> | undefined;
-    context?: Record<string, unknown> | undefined;
     urgency?: "medium" | "low" | "high" | undefined;
     domain?: string | undefined;
     entities?: {
@@ -54,6 +52,8 @@ export declare const PerceptionResultSchema: z.ZodObject<{
         value?: unknown;
     }[] | undefined;
     callerStyleSignals?: Record<string, number> | undefined;
+    context?: Record<string, unknown> | undefined;
+    metadata?: Record<string, unknown> | undefined;
     sentiment?: "positive" | "neutral" | "negative" | undefined;
     ambiguityScore?: number | undefined;
     requiresClarification?: boolean | undefined;
@@ -69,15 +69,15 @@ export declare const ReasoningStepSchema: z.ZodObject<{
     observation: z.ZodOptional<z.ZodString>;
     confidence: z.ZodNumber;
 }, "strip", z.ZodTypeAny, {
-    confidence: number;
     stepId: number;
     thought: string;
+    confidence: number;
     action?: string | undefined;
     observation?: string | undefined;
 }, {
-    confidence: number;
     stepId: number;
     thought: string;
+    confidence: number;
     action?: string | undefined;
     observation?: string | undefined;
 }>;
@@ -93,15 +93,15 @@ export declare const ReasoningResultSchema: z.ZodObject<{
         observation: z.ZodOptional<z.ZodString>;
         confidence: z.ZodNumber;
     }, "strip", z.ZodTypeAny, {
-        confidence: number;
         stepId: number;
         thought: string;
+        confidence: number;
         action?: string | undefined;
         observation?: string | undefined;
     }, {
-        confidence: number;
         stepId: number;
         thought: string;
+        confidence: number;
         action?: string | undefined;
         observation?: string | undefined;
     }>, "many">>;
@@ -110,15 +110,15 @@ export declare const ReasoningResultSchema: z.ZodObject<{
     trace: z.ZodDefault<z.ZodArray<z.ZodString, "many">>;
 }, "strip", z.ZodTypeAny, {
     confidence: number;
+    conclusion: string;
+    strategyUsed: "chain_of_thought" | "react" | "reflexion" | "tree_of_thought" | "internal_debate" | "analogical";
     steps: {
-        confidence: number;
         stepId: number;
         thought: string;
+        confidence: number;
         action?: string | undefined;
         observation?: string | undefined;
     }[];
-    conclusion: string;
-    strategyUsed: "chain_of_thought" | "react" | "reflexion" | "tree_of_thought" | "internal_debate" | "analogical";
     evidence: string[];
     alternativeConclusions: string[];
     trace: string[];
@@ -127,9 +127,9 @@ export declare const ReasoningResultSchema: z.ZodObject<{
     conclusion: string;
     strategyUsed: "chain_of_thought" | "react" | "reflexion" | "tree_of_thought" | "internal_debate" | "analogical";
     steps?: {
-        confidence: number;
         stepId: number;
         thought: string;
+        confidence: number;
         action?: string | undefined;
         observation?: string | undefined;
     }[] | undefined;
@@ -143,6 +143,7 @@ export declare const PlanStepSchema: z.ZodObject<{
     actionType: z.ZodDefault<z.ZodEnum<["tool_call", "reasoning", "memory_lookup", "response"]>>;
     description: z.ZodString;
     toolName: z.ZodOptional<z.ZodString>;
+    serverName: z.ZodOptional<z.ZodString>;
     toolArguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     dependsOn: z.ZodDefault<z.ZodArray<z.ZodNumber, "many">>;
     fallbackAction: z.ZodOptional<z.ZodString>;
@@ -153,12 +154,14 @@ export declare const PlanStepSchema: z.ZodObject<{
     actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
     dependsOn: number[];
     estimatedConfidence: number;
+    serverName?: string | undefined;
     toolName?: string | undefined;
     toolArguments?: Record<string, unknown> | undefined;
     fallbackAction?: string | undefined;
 }, {
     description: string;
     stepId: number;
+    serverName?: string | undefined;
     toolName?: string | undefined;
     actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
     toolArguments?: Record<string, unknown> | undefined;
@@ -174,6 +177,7 @@ export declare const ExecutionPlanSchema: z.ZodObject<{
         actionType: z.ZodDefault<z.ZodEnum<["tool_call", "reasoning", "memory_lookup", "response"]>>;
         description: z.ZodString;
         toolName: z.ZodOptional<z.ZodString>;
+        serverName: z.ZodOptional<z.ZodString>;
         toolArguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         dependsOn: z.ZodDefault<z.ZodArray<z.ZodNumber, "many">>;
         fallbackAction: z.ZodOptional<z.ZodString>;
@@ -184,12 +188,14 @@ export declare const ExecutionPlanSchema: z.ZodObject<{
         actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
         dependsOn: number[];
         estimatedConfidence: number;
+        serverName?: string | undefined;
         toolName?: string | undefined;
         toolArguments?: Record<string, unknown> | undefined;
         fallbackAction?: string | undefined;
     }, {
         description: string;
         stepId: number;
+        serverName?: string | undefined;
         toolName?: string | undefined;
         actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
         toolArguments?: Record<string, unknown> | undefined;
@@ -208,6 +214,7 @@ export declare const ExecutionPlanSchema: z.ZodObject<{
         actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
         dependsOn: number[];
         estimatedConfidence: number;
+        serverName?: string | undefined;
         toolName?: string | undefined;
         toolArguments?: Record<string, unknown> | undefined;
         fallbackAction?: string | undefined;
@@ -221,6 +228,7 @@ export declare const ExecutionPlanSchema: z.ZodObject<{
     steps: {
         description: string;
         stepId: number;
+        serverName?: string | undefined;
         toolName?: string | undefined;
         actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
         toolArguments?: Record<string, unknown> | undefined;
@@ -241,18 +249,30 @@ export declare const StepResultSchema: z.ZodObject<{
     data: z.ZodUnknown;
     error: z.ZodOptional<z.ZodString>;
     durationMs: z.ZodOptional<z.ZodNumber>;
+    status: z.ZodOptional<z.ZodEnum<["succeeded", "failed", "skipped", "fallback"]>>;
+    toolName: z.ZodOptional<z.ZodString>;
+    serverName: z.ZodOptional<z.ZodString>;
+    arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
 }, "strip", z.ZodTypeAny, {
     success: boolean;
     stepId: number;
+    status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+    serverName?: string | undefined;
+    toolName?: string | undefined;
     data?: unknown;
     error?: string | undefined;
     durationMs?: number | undefined;
+    arguments?: Record<string, unknown> | undefined;
 }, {
     success: boolean;
     stepId: number;
+    status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+    serverName?: string | undefined;
+    toolName?: string | undefined;
     data?: unknown;
     error?: string | undefined;
     durationMs?: number | undefined;
+    arguments?: Record<string, unknown> | undefined;
 }>;
 export type StepResult = z.infer<typeof StepResultSchema>;
 export declare const ExecutionResultSchema: z.ZodObject<{
@@ -263,18 +283,30 @@ export declare const ExecutionResultSchema: z.ZodObject<{
         data: z.ZodUnknown;
         error: z.ZodOptional<z.ZodString>;
         durationMs: z.ZodOptional<z.ZodNumber>;
+        status: z.ZodOptional<z.ZodEnum<["succeeded", "failed", "skipped", "fallback"]>>;
+        toolName: z.ZodOptional<z.ZodString>;
+        serverName: z.ZodOptional<z.ZodString>;
+        arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, "strip", z.ZodTypeAny, {
         success: boolean;
         stepId: number;
+        status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+        serverName?: string | undefined;
+        toolName?: string | undefined;
         data?: unknown;
         error?: string | undefined;
         durationMs?: number | undefined;
+        arguments?: Record<string, unknown> | undefined;
     }, {
         success: boolean;
         stepId: number;
+        status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+        serverName?: string | undefined;
+        toolName?: string | undefined;
         data?: unknown;
         error?: string | undefined;
         durationMs?: number | undefined;
+        arguments?: Record<string, unknown> | undefined;
     }>, "many">;
     finalResult: z.ZodOptional<z.ZodUnknown>;
 }, "strip", z.ZodTypeAny, {
@@ -282,9 +314,13 @@ export declare const ExecutionResultSchema: z.ZodObject<{
     stepResults: {
         success: boolean;
         stepId: number;
+        status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+        serverName?: string | undefined;
+        toolName?: string | undefined;
         data?: unknown;
         error?: string | undefined;
         durationMs?: number | undefined;
+        arguments?: Record<string, unknown> | undefined;
     }[];
     finalResult?: unknown;
 }, {
@@ -292,13 +328,233 @@ export declare const ExecutionResultSchema: z.ZodObject<{
     stepResults: {
         success: boolean;
         stepId: number;
+        status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+        serverName?: string | undefined;
+        toolName?: string | undefined;
         data?: unknown;
         error?: string | undefined;
         durationMs?: number | undefined;
+        arguments?: Record<string, unknown> | undefined;
     }[];
     finalResult?: unknown;
 }>;
 export type ExecutionResult = z.infer<typeof ExecutionResultSchema>;
+/** Request-local inputs and capabilities, supplied by the host, not a plan. */
+export interface ExecutionContext {
+    inputs?: Record<string, unknown>;
+    allowedTools?: readonly string[];
+    /** Disable procedural learning during validation or benchmark replay. */
+    learn?: boolean;
+}
+export declare const ExecutionTraceSchema: z.ZodObject<{
+    plan: z.ZodObject<{
+        goal: z.ZodString;
+        steps: z.ZodArray<z.ZodObject<{
+            stepId: z.ZodNumber;
+            actionType: z.ZodDefault<z.ZodEnum<["tool_call", "reasoning", "memory_lookup", "response"]>>;
+            description: z.ZodString;
+            toolName: z.ZodOptional<z.ZodString>;
+            serverName: z.ZodOptional<z.ZodString>;
+            toolArguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            dependsOn: z.ZodDefault<z.ZodArray<z.ZodNumber, "many">>;
+            fallbackAction: z.ZodOptional<z.ZodString>;
+            estimatedConfidence: z.ZodDefault<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            description: string;
+            stepId: number;
+            actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
+            dependsOn: number[];
+            estimatedConfidence: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            fallbackAction?: string | undefined;
+        }, {
+            description: string;
+            stepId: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            dependsOn?: number[] | undefined;
+            fallbackAction?: string | undefined;
+            estimatedConfidence?: number | undefined;
+        }>, "many">;
+        estimatedTotalConfidence: z.ZodNumber;
+        parallelGroups: z.ZodDefault<z.ZodArray<z.ZodArray<z.ZodNumber, "many">, "many">>;
+        rollbackStrategy: z.ZodOptional<z.ZodString>;
+        estimatedCostUsd: z.ZodOptional<z.ZodNumber>;
+    }, "strip", z.ZodTypeAny, {
+        steps: {
+            description: string;
+            stepId: number;
+            actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
+            dependsOn: number[];
+            estimatedConfidence: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            fallbackAction?: string | undefined;
+        }[];
+        goal: string;
+        estimatedTotalConfidence: number;
+        parallelGroups: number[][];
+        rollbackStrategy?: string | undefined;
+        estimatedCostUsd?: number | undefined;
+    }, {
+        steps: {
+            description: string;
+            stepId: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            dependsOn?: number[] | undefined;
+            fallbackAction?: string | undefined;
+            estimatedConfidence?: number | undefined;
+        }[];
+        goal: string;
+        estimatedTotalConfidence: number;
+        parallelGroups?: number[][] | undefined;
+        rollbackStrategy?: string | undefined;
+        estimatedCostUsd?: number | undefined;
+    }>;
+    result: z.ZodObject<{
+        success: z.ZodBoolean;
+        stepResults: z.ZodArray<z.ZodObject<{
+            stepId: z.ZodNumber;
+            success: z.ZodBoolean;
+            data: z.ZodUnknown;
+            error: z.ZodOptional<z.ZodString>;
+            durationMs: z.ZodOptional<z.ZodNumber>;
+            status: z.ZodOptional<z.ZodEnum<["succeeded", "failed", "skipped", "fallback"]>>;
+            toolName: z.ZodOptional<z.ZodString>;
+            serverName: z.ZodOptional<z.ZodString>;
+            arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        }, "strip", z.ZodTypeAny, {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }, {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }>, "many">;
+        finalResult: z.ZodOptional<z.ZodUnknown>;
+    }, "strip", z.ZodTypeAny, {
+        success: boolean;
+        stepResults: {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }[];
+        finalResult?: unknown;
+    }, {
+        success: boolean;
+        stepResults: {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }[];
+        finalResult?: unknown;
+    }>;
+    inputs: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+}, "strip", z.ZodTypeAny, {
+    plan: {
+        steps: {
+            description: string;
+            stepId: number;
+            actionType: "tool_call" | "reasoning" | "memory_lookup" | "response";
+            dependsOn: number[];
+            estimatedConfidence: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            fallbackAction?: string | undefined;
+        }[];
+        goal: string;
+        estimatedTotalConfidence: number;
+        parallelGroups: number[][];
+        rollbackStrategy?: string | undefined;
+        estimatedCostUsd?: number | undefined;
+    };
+    result: {
+        success: boolean;
+        stepResults: {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }[];
+        finalResult?: unknown;
+    };
+    inputs: Record<string, unknown>;
+}, {
+    plan: {
+        steps: {
+            description: string;
+            stepId: number;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            actionType?: "tool_call" | "reasoning" | "memory_lookup" | "response" | undefined;
+            toolArguments?: Record<string, unknown> | undefined;
+            dependsOn?: number[] | undefined;
+            fallbackAction?: string | undefined;
+            estimatedConfidence?: number | undefined;
+        }[];
+        goal: string;
+        estimatedTotalConfidence: number;
+        parallelGroups?: number[][] | undefined;
+        rollbackStrategy?: string | undefined;
+        estimatedCostUsd?: number | undefined;
+    };
+    result: {
+        success: boolean;
+        stepResults: {
+            success: boolean;
+            stepId: number;
+            status?: "succeeded" | "failed" | "skipped" | "fallback" | undefined;
+            serverName?: string | undefined;
+            toolName?: string | undefined;
+            data?: unknown;
+            error?: string | undefined;
+            durationMs?: number | undefined;
+            arguments?: Record<string, unknown> | undefined;
+        }[];
+        finalResult?: unknown;
+    };
+    inputs?: Record<string, unknown> | undefined;
+}>;
+export type ExecutionTrace = z.infer<typeof ExecutionTraceSchema>;
 export declare const BehaviorParametersSchema: z.ZodObject<{
     reasoningDepth: z.ZodDefault<z.ZodNumber>;
     explorationVsExploitation: z.ZodDefault<z.ZodNumber>;
@@ -352,7 +608,7 @@ export interface IStemAgent {
     /** Process a message through the full pipeline. */
     process(taskId: string, message: import("./message.js").AgentMessage, principal?: import("./security.js").Principal | null): Promise<import("./message.js").AgentResponse>;
     /** Stream a response for a task. */
-    stream(taskId: string, message: import("./message.js").AgentMessage): AsyncIterable<import("./message.js").AgentResponse>;
+    stream(taskId: string, message: import("./message.js").AgentMessage, principal?: import("./security.js").Principal | null): AsyncIterable<import("./message.js").AgentResponse>;
     /** Initialize the agent (connect MCP, load memory). */
     initialize(): Promise<void>;
     /** Graceful shutdown. */

@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-09-10T23:35:29.813893+00:00",
+  "source_checksums_verified": true,
+  "package_counts_match": true,
+  "source_manifest_matches": true,
+  "totals": {
+    "files": 50,
+    "tests": 592,
+    "passed": 592,
+    "failed": 0,
+    "pending": 0
+  },
+  "tests_success": true,
+  "environmental_requests": 24192,
+  "environmental_outcomes_and_work_match": true,
+  "success": true,
+  "archive_sha256": "e9f7d2f2bcae146ab50176f1d745c4764d4c6e4bb8268d570f330a5ca5c91ddb",
+  "archive_bytes": 2262032,
+  "source_revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
+  "fresh_dependency_install": true,
+  "git_metadata_present": false
+}

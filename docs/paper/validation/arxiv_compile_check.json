@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-09-10T23:39:17.051698+00:00",
+  "compiled": true,
+  "pdf_pages": 15,
+  "source_payload_sha256": {
+    "README.txt": "b2b6702196f2869037b2aee11b961e300b02a882d91fe40d74018049a7c0fc04",
+    "algorithm.sty": "93fd0eb31c112eb405833db8f1d7f5d238c7e691b1c05680d7276e68f36d564a",
+    "algorithmic.sty": "48d18794a5d97c0479a588cc2eac0917992feb9da83acc4631b8f55757d80f9b",
+    "architecture.pdf": "cfbb6a309157229a99b5f1753cf69c8287687e6da1367db24bc6b2d66d0a6566",
+    "cognitive_pipeline.tex": "98c4c635fe9a4b3fc106ce66423f83a1e0c94af15d8b59550a2c22c229e11647",
+    "correctness.pdf": "e798315bf73bc0dcb16e6a613d798e4545d89b9df8168d0963485ee651c5465c",
+    "preprint_changes.md": "2384546dc614f3611b19d824e49b631183024d308fc8f0bba03c8a52fb304338",
+    "references.bib": "ad8c4aa79920c47923646af5e0be2cd362580661445c592887cac23e6f8a1701",
+    "results_generated.tex": "61d321106764034d535f2045ef111789233aa4a5eefc9a44415110d0c26b396a",
+    "stem_agent.tex": "4b45eee9e41ce7676f7d48905f604bac67c430cd8a4844cfa61282aa5dca8d8e"
+  },
+  "posted": false
+}

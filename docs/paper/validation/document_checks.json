@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-09-10T23:32:56.839426+00:00",
+  "pdf_pages": 15,
+  "word_tables": 2,
+  "checks": {
+    "pdf_title": true,
+    "pdf_test_count": true,
+    "pdf_experiment_size": true,
+    "pdf_negative_result": true,
+    "pdf_preprint_disclosure": true,
+    "pdf_no_unresolved_markers": true,
+    "word_title": true,
+    "word_test_count": true,
+    "word_experiment_size": true,
+    "word_negative_result": true,
+    "word_preprint_disclosure": true,
+    "word_no_unresolved_markers": true,
+    "editable_word_tables": true,
+    "word_table_widths": true,
+    "word_figures": true,
+    "latex_references_and_layout": true,
+    "source_manifest_current": true,
+    "experiment_sources_current": true,
+    "all_routes_recorded": true,
+    "execution_inputs_tracked": true
+  },
+  "source_mismatches": [],
+  "files": {
+    "stem_agent.tex": "c32776972d30d768fb25928b28d951f97f1c3226e18b04337219873e08110418",
+    "stem_agent.pdf": "81ab20228129eb2aa5300f647b105cfacdb462e689eaf00c0a0a47ca5ce4d117",
+    "stem_agent.docx": "48ee6ceb9e8a78237c416e8d6f5c135300d3442333f6f684ed252a600cf3c0f7",
+    "architecture.svg": "736acf09779f0791320abfb1d0a7e1d4c52a77776be137c50cf8aaf6f753ada8",
+    "references.bib": "ad8c4aa79920c47923646af5e0be2cd362580661445c592887cac23e6f8a1701"
+  },
+  "success": true,
+  "scope": "Document consistency and reproducibility inputs; not journal-format approval or author attestation."
+}

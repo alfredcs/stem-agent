@@ -1,0 +1,5 @@
+
+> @stem-agent/standard-interface@0.1.1 test
+> vitest run --reporter=json --outputFile=/codes/agents/stem-agent/docs/paper/validation/standard-interface.json
+
+JSON report written to /codes/agents/stem-agent/docs/paper/validation/standard-interface.json

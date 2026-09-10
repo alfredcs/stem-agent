@@ -6,22 +6,42 @@ A modular AI agent architecture inspired by biological pluripotency. Like a stem
 
 ## Key Features
 
-- **Multi-protocol gateway**: Five interoperability protocols (A2A, AG-UI, A2UI, UCP, AP2) behind a single Express.js gateway, plus four framework adapters (AutoGen, CrewAI, LangGraph, OpenAI Agents SDK)
-- **Eight-phase cognitive pipeline**: Perceive, Adapt, Skill Match, Reason, Plan, Execute, Learn (with ATLAS utility feedback + experience distillation), Respond
-- **Skills acquisition**: Biologically-inspired skill lifecycle where interaction patterns crystallize into reusable skills that mature (progenitor, committed, mature) or undergo apoptosis on persistent failure
-- **Self-adaptive behavior**: Caller Profiler learns user preferences across 20+ dimensions via exponential moving averages, tuning 10 behavior parameters per request
-- **Four-type memory system with ATLAS self-learning**: Episodic (interaction history with vector search), semantic (knowledge triples), procedural (learned strategies), and user context (caller profiles with GDPR forget-me). Memories are actively scored via utility feedback (EMA), retrieved with reinforcement-guided ranking (similarity + utility + recency), and consolidated through three-phase promote/merge/prune with hard capacity bounds
+- **Protocol adapters**: A2A, AG-UI, A2UI, UCP, and AP2 handlers in one Express.js gateway, plus four framework adapters (AutoGen, CrewAI, LangGraph, OpenAI Agents SDK). Compatibility varies by adapter; the A2A handler uses legacy task methods.
+- **Shared execution core**: Perceive, Adapt, Skill Match, Reason, Plan, Execute, and Respond, with background profile and utility updates. Both paths record execution episodes; background updates are not durable.
+- **Reusable skills**: Relevant configured skills can bypass reasoning and planning. The environmental workflow path extracts explicitly bound plans from execution traces and admits them through independent replay validation; legacy text crystallization remains separate.
+- **Caller adaptation**: A 21-field profile schema whose updater supports ten numeric EMA fields; the intended perception path supplies three style signals. Six behavior settings derive from caller/task signals; other settings retain defaults or persona overrides.
+- **Four memory interfaces**: Episodic history, semantic triples, procedures, and user context, with utility-based ranking and an optional promote/merge/prune consolidator. Default entrypoints use in-memory stores and do not enable that consolidator.
 - **MCP-native tool integration**: All domain capabilities acquired at runtime via Model Context Protocol; agent reasoning stays domain-agnostic
-- **Commerce protocols**: Novel UCP (checkout sessions, idempotency) and AP2 (payment mandates, audit trails)
+- **Commerce prototypes**: Local adapters inspired by the external UCP and AP2 projects, covering checkout and mandate state. AP2 does not invoke the agent core or settle payments.
 - **Pluggable security**: JWT, OAuth2, SAML, API Key authentication with TTL-based policy caching and rate limiting
 
 ## Architecture
 
-![STEM Agent Architecture](./docs/architecture.svg)
+![Evaluated environmental workflow path](./docs/paper/architecture.svg)
 
-The architecture is organized into five layers, each a distinct concern. The Agent Core (Layer 3) is the undifferentiated core that differentiates through protocol handlers (Layer 2) and tool bindings (Layer 5) into specialized capabilities, while Memory (Layer 4) provides persistent state that guides future adaptation.
+The diagram shows the evaluated environmental workflow path. The wider architecture is organized into five layers, each a distinct concern. The Agent Core (Layer 3) is the undifferentiated core that differentiates through protocol handlers (Layer 2) and tool bindings (Layer 5) into specialized capabilities, while Memory (Layer 4) provides persistent state that guides future adaptation.
 
 For multi-agent orchestration, see [stem-platform](../../stem-platform), which composes multiple STEM Agent instances into complex workflows through delegation, consensus, pipeline, and swarm collaboration patterns.
+
+## Paper
+
+The revised [manuscript](./docs/paper/stem_agent.pdf) studies dependency-scoped
+validation of environmental workflows. Its reproducible evaluation uses public EPA
+observations, 144 held-out tasks, seven policies, eight conditions, and three HTTP
+paths (24,192 requests). The revised suite passes 592 tests in 50 files.
+
+Selective validation reduces replay work under declared changes, but cached
+records miss undeclared payload corruption. The paper reports that limitation and
+the cost of repeated failed admission. No model-performance claim is made.
+See [publication materials](./docs/paper/README.md) and the
+[experiment protocol and reproduction guide](./experiments/environmental/README.md).
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+LOG_LEVEL=silent node experiments/environmental/run.mjs
+python3 experiments/environmental/analyze.py --figures
+```
 
 ## Quickstart
 
@@ -152,4 +172,4 @@ npm run clean        # Remove dist directories
 
 ## License
 
-See LICENSE file.
+A software license is awaiting the authors' selection; no open-source grant is currently asserted. See [author declarations](./docs/paper/author_declarations.md). Third-party dependencies retain their own licenses.

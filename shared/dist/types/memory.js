@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ExecutionTraceSchema } from "./agent-core.js";
 // ---------------------------------------------------------------------------
 // Memory types (from design doc Sec 8)
 // ---------------------------------------------------------------------------
@@ -19,6 +20,7 @@ export const EpisodeSchema = z.object({
     retrievalCount: z.number().int().optional(),
     /** Timestamp of last retrieval. */
     lastRetrieved: z.number().optional(),
+    executionTrace: ExecutionTraceSchema.optional(),
 });
 /** Semantic memory — a knowledge triple. */
 export const KnowledgeTripleSchema = z.object({

@@ -1,3 +1,7 @@
+# Evaluation guide
+
+The reproducible research evaluation is documented in [experiments/environmental/README.md](../experiments/environmental/README.md). It runs the revised execution and validation code on public environmental observations. The manual examples below cover broader runtime surfaces and are not evidence of model accuracy, full protocol conformance, or continuously learned profile dimensions.
+
 # STEM Agent — Feature Evaluation Guide
 
 Complete evaluation guide for testing all implemented features of the STEM Agent. Each section includes test steps, expected results, and pass/fail criteria.
@@ -985,7 +989,7 @@ curl -s -X POST http://localhost:8080/api/v1/chat \
 
 ### 20.2 Self-Reflection Frequency
 
-The `selfReflectionFrequency` parameter (default: every 5 interactions) triggers periodic self-assessment.
+The `selfReflectionFrequency` schema field defaults to 5; this does not establish a wired periodic self-assessment loop.
 
 | Criteria | Expected |
 |---|---|
@@ -1003,7 +1007,7 @@ The cost configuration includes batch API settings for deferred learning tasks.
 
 ### 20.4 Skills Acquisition (Cell Differentiation)
 
-The agent crystallizes reusable skills from recurring interaction patterns. Skills progress through maturity stages inspired by cell differentiation:
+The general agent extracts text-only candidates from recurring interaction patterns. The separate environmental workflow handler builds executable candidates from ordered bound execution traces and validates them on calibration tasks. Skills progress through maturity stages inspired by cell differentiation:
 
 | Stage | Threshold | Behavior |
 |---|---|---|

@@ -57,6 +57,7 @@ export const PlanStepSchema = z.object({
         .default("tool_call"),
     description: z.string(),
     toolName: z.string().optional(),
+    serverName: z.string().optional(),
     toolArguments: z.record(z.unknown()).optional(),
     dependsOn: z.array(z.number().int()).default([]),
     fallbackAction: z.string().optional(),
@@ -79,11 +80,20 @@ export const StepResultSchema = z.object({
     data: z.unknown(),
     error: z.string().optional(),
     durationMs: z.number().optional(),
+    status: z.enum(["succeeded", "failed", "skipped", "fallback"]).optional(),
+    toolName: z.string().optional(),
+    serverName: z.string().optional(),
+    arguments: z.record(z.unknown()).optional(),
 });
 export const ExecutionResultSchema = z.object({
     success: z.boolean(),
     stepResults: z.array(StepResultSchema),
     finalResult: z.unknown().optional(),
+});
+export const ExecutionTraceSchema = z.object({
+    plan: ExecutionPlanSchema,
+    result: ExecutionResultSchema,
+    inputs: z.record(z.unknown()).default({}),
 });
 // ---------------------------------------------------------------------------
 // Behavior Parameters (from design doc Sec 3.2)

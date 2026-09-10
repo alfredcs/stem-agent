@@ -61,6 +61,22 @@ Behavior:
 Mix with `requireAnyPermission("admin:*", "operator:read")` for
 multi-role endpoints.
 
+## Tool execution scope
+
+The revised core enforces tool capabilities at execution for normal plans and
+stored plugin plans. Authenticated callers need `tool:<server>/<tool>` permission
+(or `*`). A supplied principal also determines profile identity. Tool names are
+server-qualified before execution; ambiguous names are rejected. REST, A2A, and
+AG-UI forward the principal on the revised paths. Other adapters still require
+host-specific identity/authorization wiring; absence of a principal is not an
+authentication guarantee.
+
+The environmental example uses a host-supplied capability set and execution
+scope. Caller payloads do not set trusted dependency versions or capabilities.
+Replay admission records are process-local and cannot detect a tool changing
+behavior while retaining the same declared versions. The example is a research
+workload, not an authorization deployment template.
+
 ## Transport security
 
 | Control | Status | Enable |

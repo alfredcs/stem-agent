@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,breaklinks,pdfversion=1.7]{hyperref}
+\usepackage{url}
+\hypersetup{
+  pdftitle={STEM Agent: Dependency-Scoped Validation of Reusable Environmental Data Workflows},
+  pdfauthor={Alfred Shen; Aaron H. Shen},
+  pdfsubject={Environmental research software and controlled systems evaluation},
+  pdfkeywords={environmental data, workflow validation, provenance, Model Context Protocol, reproducibility}
+}
+\setstretch{1.10}
+\setlength{\parskip}{\baselineskip}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{\bfseries STEM Agent: Dependency-Scoped Validation of Reusable Environmental Data Workflows}
+\author{Alfred Shen\textsuperscript{1,*}\quad Aaron H. Shen\textsuperscript{2}\\[6pt]
+  \small\textsuperscript{1}Amazon, Seattle, WA, USA\\
+  \small\textsuperscript{2}Department of Computer Science,\\
+  \small University of California, Los Angeles, Los Angeles, CA, USA\\[5pt]
+  \small\textsuperscript{*}Correspondence: \href{mailto:alfreshe@amazon.com}{alfreshe@amazon.com}\\
+  \small Aaron H. Shen: \href{mailto:aaronshen321@g.ucla.edu}{aaronshen321@g.ucla.edu}}
+\date{}
+
+\begin{document}
+\ifdefined\XeTeXversion\special{pdf:minorversion 7}\fi
+\input{results_generated.tex}
+\maketitle
+
+\begin{abstract}
+Environmental research assistants increasingly combine data services with interactive and agent-facing interfaces. Reusing a successful workflow can reduce repeated planning, but its validation evidence can become stale when a service, dataset, or permission changes. We present a dependency-scoped replay mechanism in STEM Agent: ordered tool-execution traces form explicitly parameterized workflow candidates; independent calibration tasks determine admission; and a fingerprint binds admission evidence to the workflow, verifier, execution scope, and declared dependency versions. Equivalent requests through REST, a legacy A2A adapter, and AG-UI share this evidence. We evaluate seven policies on 144 held-out tasks using 8,592 public EPA particulate-matter observations from 24 California monitors. Eight controlled conditions and three access paths yield 24,192 requests. Including warmup, selective validation executes 2,451 replay cases, compared with 11,634 for unconditional replay and 2,556 for global invalidation. It preserves correct answers in the evaluated announced-change conditions. However, an undeclared payload change produces 375 incorrect completed answers under selective validation; unconditional replay produces none and refuses affected requests. The revised component suite passes \TestCount{} tests in \TestFiles{} files. The study identifies a measurable tradeoff between replay cost and sensitivity to unannounced changes. It evaluates deterministic research workflows; model performance and environmental decision validity remain unmeasured.
+\end{abstract}
+\noindent\textbf{Keywords:} environmental data services; workflow reuse; validation; provenance; Model Context Protocol; research software.
+
+\section{Introduction}
+An environmental analyst may request a monitor's particulate-matter summary in a browser, retrieve the same result through an API, or delegate the calculation to another agent. A valid result requires more than a completed request: the selected observations, units, completeness rule, numerical operation, and provenance must agree with the intended task. When the same workflow is reused, its previous validation may depend on a service interface or data snapshot that has since changed.
+
+Agent frameworks support coordination and reusable behavior~\citep{wu2023autogen,wang2023voyager,wang2024workflow}. MCP exposes tools to applications, while A2A and AG-UI address agent interaction and interactive event streams~\citep{mcptransports,a2aspec,aguispec}. Skill-learning and maintenance systems already provide admission, repair, and lifecycle management~\citep{skillweaver,contractskill,skillops,lifecycle}. A remaining engineering question is how much of a workflow's validation evidence should be repeated when only part of its execution environment changes, particularly when several access protocols reach the same workflow.
+
+We study that question in an environmental data-service application. STEM Agent supplies a shared execution engine, protocol adapters, memory interfaces, and MCP integration. We extend it with explicit input/output bindings, recorded execution evidence, and dependency-scoped replay admission. The policy preserves an admission record after an unrelated version change, while requiring replay after a declared dependency changes. Its validity depends on accurate dependency declarations and version metadata; an unchanged fingerprint does not prove that a service's behavior is unchanged.
+
+The contribution is a specified mechanism and an executable environmental benchmark that isolate this tradeoff. We report comparisons with simpler reuse policies, global invalidation, and unconditional replay, including a condition in which selective validation returns incorrect answers. The mechanism applies established ideas from skill contracts and dependency-based recomputation~\citep{contractskill,skillops,mokhov2018build}; we do not claim to introduce those ideas or the underlying interoperability protocols. The new evidence concerns their interaction in a shared workflow runtime under controlled service and data changes.
+
+\section{Related work}
+\subsection{Skills, contracts, and dependency maintenance}
+Voyager maintains an executable skill library, and Agent Workflow Memory induces reusable routines from trajectories~\citep{wang2023voyager,wang2024workflow}. SkillWeaver synthesizes and practices tool-like skills~\citep{skillweaver}. These works establish that reusable procedures and their evaluation precede STEM Agent. Our candidate construction is narrower: it preserves an already explicit plan and its bindings across successful traces; it does not infer arbitrary programs from natural-language episodes.
+
+ContractSkill makes procedures executable and locally repairable~\citep{contractskill}. SkillOps maintains typed skill contracts and library dependencies~\citep{skillops}; Contract2Tool learns preconditions and effects from tool evidence~\citep{contract2tool}. The lifecycle survey and Library Drift describe admission, maintenance, and retrieval failure as central concerns~\citep{lifecycle,librarydrift}. Our comparison therefore focuses on when a replay record is invalidated, not on whether skills should have contracts. The structural contract baseline in our experiment is an implementation of required-field checks and execution-time capability checks. It is not a reproduction of SkillOps's ecosystem graph or a claim about that system's end-to-end performance.
+
+Dependency-based reuse has a longer history in incremental build systems~\citep{mokhov2018build}. We adapt the dependency-fingerprint pattern to admission evidence for tool workflows, including the verifier, calibration tasks, and execution scope in the key. Unlike a build artifact, a finite replay record establishes only the observed calibration outcomes. It does not certify every future input.
+
+\subsection{Reliability, interoperability, and memory}
+ReliabilityBench studies repeated execution, perturbations, and injected API failures~\citep{reliabilitybench}. LayerRAG-Bench distinguishes evidence, contract, permission, and session failures~\citep{layerrag}. Our benchmark is smaller in task diversity and uses no model inference. It instead fixes the computational workflow and crosses admission policies with environmental observations, dependency changes, and three HTTP access paths.
+
+Multi-protocol integration is also established practice. agentgateway and Google ADK support MCP and A2A integration~\citep{agentgateway,googleadk}. STEM's adapters are implementation surfaces, not new protocols or evidence of full conformance. AutoGen addresses agent coordination, while CoALA organizes language-agent actions and memory~\citep{wu2023autogen,sumers2023coala}. The general STEM runtime includes reasoning paths inspired by chain-of-thought, ReAct, and Reflexion~\citep{wei2022chain,yao2022react,shinn2023reflexion}; the controlled experiment uses a deterministic schema-aware planner to isolate workflow policy.
+
+STEM's secondary memory ranker combines relevance, utility, and age. Generative Agents is a close antecedent for combining relevance, importance, and recency~\citep{park2023generative}. The STEM implementation uses a rank-position proxy and a sigmoid of learned utility, rather than the exact normalized score in that work. Neither this ranker nor the exponential-moving-average caller profile is claimed as a novel contribution.
+
+\section{Dependency-scoped workflow validation}
+\subsection{Workflow representation and candidate construction}
+A workflow $w$ contains an input schema, an ordered execution plan, declared non-tool dependencies, and identifiers of its source tasks. Each tool step records a server-qualified name, an argument template, and dependencies on earlier steps. An input reference such as \code{\{\$input: station\}} binds a request value; a step reference such as \code{\{\$step: 1\}} binds a completed predecessor's output. Bindings are resolved structurally, without code evaluation or string interpolation. References to undeclared or unsuccessful predecessors are rejected.
+
+The candidate builder requires at least three distinct source tasks with distinct inputs, identical parameterized plans, and complete successful execution traces. It retains the executable order and bindings rather than sorting tool names into an unordered signature. In the application studied here, a deterministic planner supplies the initial three-step template: retrieve observations, normalize/filter them, and aggregate with provenance. Thus the extraction establishes repeatable execution of an explicit template; it does not establish autonomous discovery of that template.
+
+A separate calibration set evaluates the candidate. It must contain at least three distinct valid inputs with task identifiers disjoint from the source tasks and the current request. A host-supplied verifier checks the actual results. The benchmark enforces a stronger split: source, calibration, and evaluation tasks use disjoint monitors. Successful production activations do not become independent validation evidence merely because the tools completed.
+
+\subsection{Admission record and invalidation rule}
+Let $D(w)$ contain the workflow's declared dataset/policy dependencies and the server-qualified tools derived from its plan. Let $e_d$ be the host-supplied version of dependency $d$, $s$ the execution scope, $v$ the verifier version, and $C$ the calibration tasks. The admission key is
+\begin{equation}
+ K(w,e,s,v,C)=H\!\left(w,s,v,C,\{(d,e_d):d\in D(w)\}\right),
+ \label{eq:key}
+\end{equation}
+where $H$ is SHA-256 over a deterministic JSON representation. The complete workflow definition, including its bindings and input schema, contributes to $w$. The host supplies version and scope information; caller metadata does not define trusted permissions.
+
+A request first passes kind, input-schema, dependency-presence, and capability checks. Revoked capabilities prevent both calibration replay and production execution. On a cache miss, the runtime executes every calibration case and records transport/execution success separately from the verifier's verdict. Admission requires all cases to pass. A failed record is retained in the audit log but is not cached as an admissible result. Concurrent admissions with the same key share in-flight work. A runtime failure revokes the associated cached record.
+
+For a fixed workflow, verifier, calibration set, and scope, changes outside $D(w)$ leave $K$ unchanged. A change to a declared version changes $K$, apart from hash collisions. These are properties of the key construction, not a correctness theorem about the tool. They require complete dependencies, stable interpretation of version identifiers, and an environment that does not change invisibly during execution. A service can violate those assumptions without changing its schema.
+
+The global-invalidation comparator includes every supplied environment version in its key. The unconditional comparator ignores cached records and replays on every request. None of the three policies treats a finite calibration suite as a calibrated probability of future correctness.
+
+\input{cognitive_pipeline.tex}
+
+\subsection{Repair and failure semantics}
+If calibration rejects a candidate, the environmental application recompiles its template using current tool schemas and validates the replacement before admitting it. This is a deterministic, application-specific repair. It cannot repair corrupted data whose interface and declared version remain unchanged.
+
+The execution engine now distinguishes succeeded, failed, skipped, and fallback steps. A skipped required step or a textual fallback does not mark the task successful. Inputs and completed outputs are recorded per tool step; generated responses can receive their declared predecessors' evidence. Tool permissions are checked at execution as well as during planning. Request goals and failure counters are local to each execution, avoiding interference through the previous shared fields. A task-specific verifier is still needed because successful execution can compute the wrong requested quantity.
+
+\section{Architecture and implementation}
+Figure~\ref{fig:architecture} shows the evaluated path. The environmental workflow handler is configured through \code{StemAgent}; it uses the same execution-engine and MCP-manager packages as the general runtime. REST chat, legacy A2A task submission, and AG-UI streaming all invoke that configured handler. They normalize the request and expose its terminal outcome, allowing the admission record to be reused across formats when the execution scope is unchanged.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{architecture.pdf}
+\caption{Evaluated environmental workflow path. The admission key includes the workflow, verifier, calibration tasks, scope, and declared dependencies; it excludes the ingress format. Solid arrows show request/execution flow and dashed arrows show validation inputs or recorded evidence. The EPA tools in the benchmark execute locally over an archived dataset. A separate official-SDK test exercises remote MCP Streamable HTTP.}
+\label{fig:architecture}
+\end{figure}
+
+The remote MCP wrapper uses the official SDK's Streamable HTTP client. The new configuration value \code{streamable-http} names this behavior; \code{sse} remains a compatibility alias. The separately exported hand-written stdio and legacy HTTP+SSE transports are not the remote factory used by the default entrypoints. The wrapper preserves input/output schemas and structured results and now propagates the MCP \code{isError} flag. A real client/server test with the installed SDK exercises discovery, nested input validation, structured output, and tool errors. This is a bounded integration test, not a complete MCP conformance suite.
+
+Five gateway handlers expose \code{createRouter()}; REST, WebSocket, and discovery are mounted separately. A2A still uses \code{tasks/send} and \code{tasks/sendSubscribe}, rather than the \code{message/*} methods in the cited version-0.3 specification~\citep{a2aspec}. The experiment uses the repository's legacy adapter and makes no version-0.3 conformance claim. AG-UI exposes a terminal status snapshot so failed workflows remain distinguishable from successfully delivered event streams.
+
+The general runtime and the environmental handler have different adaptation scopes. In the general path, three intended caller signals feed the profile updater; the schema supports additional fields but those are not all learned by the wired pipeline. Text-only crystallization remains a limited legacy mechanism. The evaluated workflow builder instead receives explicit execution traces and calibration tasks. Background profile and memory updates are outside the environmental experiment. Appendix~\ref{app:runtime} records these distinctions to avoid attributing unmeasured behavior to the benchmark.
+
+\section{Environmental benchmark}
+\subsection{Data, tasks, and independent labels}
+We downloaded the EPA AirData 2024 daily file for parameter 88101 (PM$_{2.5}$, local conditions)~\citep{epaairdata}. Its archive SHA-256 is recorded in the supplement, and regeneration refuses a changed archive. A deterministic selection retains 24 California monitoring sites, one parameter-occurrence code per site, with sufficient daily and seasonal coverage. The distributed subset contains 8,592 daily summaries of hourly observations. This is a convenience sample of research-software inputs, not a representative exposure dataset.
+
+Each task selects a monitor and a month, retains nonnegative observations with at least 75\% daily coverage, normalizes units, and returns a mean, maximum, or count above a supplied concentration threshold. The count threshold is 10~$\mu$g/m$^3$, used as a query parameter rather than a regulatory or health classification. Outputs must identify the operation, monitor, month, unit, qualifying-observation count, source snapshot, and contributing row identifiers.
+
+The first six selected monitors supply induction tasks, the next six supply calibration tasks, and the final twelve supply evaluation tasks. Three source traces and three calibration tasks per family are used. Evaluation crosses twelve monitors, four months (January, April, July, October), and three operations, giving 144 tasks. A pilot uses unused induction monitors; no evaluation monitor supplies a source or calibration trace.
+
+A separate Python program computes frozen labels from the observations using decimal arithmetic. The JavaScript tools neither import these labels nor call the evaluator. The calibration callback can access only calibration task labels. Held-out scoring checks numerical agreement within $1.1\times10^{-6}$, operation and monitor identity, units, counts, source metadata, and the complete row-identifier list. The frozen protocol and data hashes precede the held-out run; this is an internally specified experiment, not an externally preregistered study.
+
+\subsection{Policies and interventions}
+All seven policies use the same numerical tools, execution engine, and input tasks. \emph{No reuse} recompiles a plan for every request. \emph{Static} reuses a fixed plan. \emph{Relevance + replan} matches the operation and recompiles after execution failure. \emph{Contract gate} additionally checks required argument fields against current tool schemas before execution. The remaining policies use the same replay evaluator with unconditional, global, or selective invalidation. All policies retain execution-time capability checks; permission safety is not credited solely to replay.
+
+We evaluate eight conditions. Stable operation is the control. An unrelated tool version changes every twelve tasks. A relevant schema change renames the mean-aggregation input field. A declared data revision adds 2~$\mu$g/m$^3$ to qualifying values and expresses source values in mg/m$^3$, requiring normalization. Permission revocation and a tool outage make the requested result unavailable. A wrong-workflow injection replaces the mean workflow's aggregation tool with the maximum tool. Silent corruption adds the same concentration offset while retaining the original source-version metadata. Except for repeated unrelated changes, interventions begin after twelve evaluation tasks. The data revision, faults, and candidate corruption are injected; they are not reported EPA events or revisions.
+
+Each policy-condition pair starts from the same initial library and environment. Three warmup requests initialize the relevant admission records. We retain setup and warmup costs separately. Every evaluation task is sent sequentially through REST, legacy A2A, and AG-UI while retaining the policy's state, for $7\times8\times144\times3=24{,}192$ requests. This ordering tests reuse across formats; it does not establish equivalence under every possible concurrent schedule.
+
+\subsection{Metrics and analysis}
+We distinguish correct answers on answerable requests, incorrect completed answers, and safe refusal when a result is unavailable. Permission-revoked and outage requests after the intervention are unavailable and are excluded from answer-accuracy denominators. Replay-case executions, tool calls, planning calls, cache hits, and local HTTP latency are recorded per request. One replay case is a full calibration workflow execution, not a single tool call.
+
+The 24,192 requests are not 24,192 independent scientific tasks. Descriptive paired bootstrap intervals resample the twelve evaluation-monitor clusters, retaining their operations, months, conditions, and routes. Two thousand replicates use a recorded seed. These intervals describe sensitivity within the observed fixed workload; shared sequential library state and the convenience sample prevent a population-level causal interpretation. No model calls, model tokens, user-satisfaction scores, or clinical outcomes are measured.
+
+\section{Results}
+\subsection{Correctness and replay cost}
+Table~\ref{tab:results} reports the complete measured workload, including the silent-corruption condition. Each policy has 2,664 answerable requests and 792 unavailable requests after the declared interventions. All policies safely refuse those unavailable requests. Selective and global replay each return 2,289 correct answers and 375 incorrect completed answers. Unconditional replay returns 2,268 correct answers, no incorrect completed answers, and refuses affected requests under silent corruption. Its lower correct-answer count includes 21 exceedance-count tasks whose numerical answers happen to remain unchanged by corruption even though calibration detects the altered source behavior.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Measured requests after warmup, aggregated over all eight conditions and three routes. Correctness denominators include answerable requests only; unavailable requests are reported separately. Every policy uses the same deterministic planner implementation and tools. Replay and tool counts are execution counts, not estimates of model cost.}
+\label{tab:results}
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+Policy & Correct / answerable & Incorrect completed & Replay cases & Tool calls \\
+\midrule
+\ResultRows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+After warmup, selective replay executes 2,379 calibration cases, compared with 11,562 for unconditional replay and 2,484 for global invalidation. Each replay policy additionally executes 72 cases during warmup across the eight conditions. Including these, the totals are 2,451, 11,634, and 2,556: reductions of 78.9\% relative to unconditional replay and 4.1\% relative to global invalidation. The descriptive monitor-bootstrap interval for the post-warmup replay reduction is 77.7--82.9\% against unconditional replay and 4.0--4.7\% against global invalidation. These comparisons concern replay work; they do not imply equivalent risk under hidden changes.
+
+All conditions use a common induction procedure to establish the initial library, including policies that would not need induction in a minimal deployment. Its 27 tool calls per condition, warmup calls, and replay work are available in the setup report. We therefore use the post-warmup table to isolate policy behavior and do not present the common setup as an optimized no-reuse baseline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../experiments/environmental/results/final/correctness.pdf}
+\caption{Answer correctness by policy and condition. Permission and outage columns score the answerable prefix only; all 792 unavailable requests per policy are refused. The silent-corruption column exposes a limit of version-keyed evidence reuse. Repeated routes are retained as paired measurements, not independent task samples.}
+\label{fig:correctness}
+\end{figure}
+
+\subsection{Changes that do and do not invalidate evidence}
+Under unrelated changes, selective replay performs no new calibration cases after warmup; global invalidation performs 99. Both answer all 432 requests correctly. The mean-tool schema change requires six replay cases under selective invalidation and twelve under global invalidation, including validation of the incompatible candidate and its replacement. A declared data revision requires nine cases under each cached policy because all three workflow families depend on the source snapshot. The wrong-workflow injection is detected and repaired by replay; required-field checks alone do not detect that a structurally valid maximum tool answers the wrong operation.
+
+An outage reveals another cost. Failed admission is not cached, so repeated requests trigger repeated unsuccessful replay and repair attempts. Selective replay performs 2,358 calibration cases in that condition, dominating its aggregate replay count. Backoff, negative caching, and durable service-health coordination are not implemented by this experiment. This result prevents interpreting selective invalidation as a general solution to replay cost.
+
+Silent corruption leaves the key unchanged. Selective and global replay consequently reuse accepted records and return 375 incorrect completed answers, whereas unconditional replay detects mismatches on its calibration tasks and refuses affected requests. A cache hit means that the recorded context matches; it does not mean that the underlying data remained trustworthy. The numerical results support selective replay when declared versions track relevant changes, and expose the additional checks needed when they do not.
+
+\subsection{Protocol behavior and software validation}
+All 8,064 policy-condition-task groups agree across the three routes on completion status and, for completed requests, the returned result. Error wording and cache decisions may differ between sequential calls, so this is an outcome-agreement result rather than byte-for-byte response equivalence. The result applies to the evaluated local adapters and payloads. No external A2A or AG-UI conformance suite was run.
+
+The revised source builds and passes \TestCount{} tests in \TestFiles{} files (Table~\ref{tab:tests}). New checks cover dependency invalidation, scope and verifier changes, replay rejection despite successful tool calls, denied capabilities, executable trace extraction, bound outputs, request isolation, and the official-SDK remote MCP exchange. Existing component tests still do not establish live-model answer accuracy.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Workspace validation of the revised source. Test counts are generated from the recorded validation reports.}
+\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}Yrr@{}}
+\toprule Workspace & Files & Passed / total \\
+\midrule
+\TestRows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion and limitations}
+The main practical distinction is between reuse of executable procedures and reuse of evidence that previously admitted them. An irrelevant service change need not invalidate that evidence; a relevant declared change should. Both decisions can be made below the protocol adapters, allowing a browser and a peer agent to reach the same admitted workflow. The study supplies the representation, implementation, data, labels, and failures needed to examine that distinction.
+
+The evidence has several limits. The planner and numerical tools are deterministic, and only three short workflow families are evaluated. Calibration covers three tasks per family and cannot certify generalization. The dependency set is explicit and assumes trustworthy version metadata. The hidden-change intervention demonstrates that this assumption can fail. The held-out monitors are selected California sites; they do not represent all environmental services, pollutants, countries, or research tasks. Outcome evaluation concerns correct computation and provenance, not the appropriateness of a policy or health decision.
+
+The policy comparisons isolate one implementation rather than reproduce every capability of a published agent framework. ContractSkill and SkillOps offer broader repair and maintenance mechanisms that are not reimplemented here. No superiority over those frameworks is claimed. Admission records and audit logs are process-local, and failures are not governed by a durable retry queue. Production deployment needs coordinated version updates, bounded caches, outage backoff, and verification that scope and source identifiers accurately represent the data available to each caller.
+
+Further evaluation should compare full external implementations where tasks can be matched, use more diverse workflow structures, and measure inference with fixed model configurations. Periodic or randomized data checks could address hidden changes, but their cost and detection delay need separate experiments. The present results favor neither unconditional nor selective replay in every setting: the choice depends on acceptable error risk, available version guarantees, and replay cost.
+
+\section{Conclusion}
+STEM Agent now supports executable workflow traces, independent replay admission, and dependency-scoped reuse across three protocol access paths. A reproducible environmental benchmark shows that selective invalidation reduces replay work under declared changes while preserving the evaluated answers. It also shows two limits: unchanged metadata can conceal wrong answers, and uncached validation failures can generate repeated replay work. These findings provide a concrete basis for deciding when workflow-validation evidence can be reused and when fresh checks are required.
+
+\section*{Data and code availability}
+The project repository is \url{https://github.com/alfredcs/stem-agent}. Supplement S1 contains the revised source, locked dependencies manifest, public EPA subset with provenance and checksums, frozen task labels, protocol, per-request results, admission records, analysis scripts, and document sources. Runtime and benchmark sources are recorded at revision \code{cca9e684c676}. The source manifest identifies the exact supplied files; the earlier \code{63095517f9d7} revision predates these changes. A local release is prepared under tag \code{paper-env-2026-09-10}; public release and permanent archiving remain pending author authorization. The reproduction runner rebuilds the source, runs the component suite, and reruns the environmental study without model credentials. Code licensing and a permanent public release identifier require the author confirmations listed in the accompanying declarations; no unconfirmed open-source license is asserted.
+
+\section*{Prior version and research ethics}
+An earlier architecture manuscript is available as arXiv:2603.22359v1, submitted March 22, 2026~\citep{stempreprint}. This article adds the workflow-validation mechanism and environmental evaluation and corrects earlier descriptions of transport support, learned profile fields, skill executability, and memory-growth evidence. The earlier test count describes a different snapshot; test-suite runtime is not agent latency. The prior claims of more than twenty continuously learned dimensions and sublinear total memory growth are not supported by the evaluated implementation. The accompanying change note records the differences from v1.
+
+The study uses public environmental observations and automated software executions. It includes no participant recruitment, patient records, animal work, clinical intervention, or operational environmental decision. Institutional release, funding, competing-interest, contribution, and final-author-approval statements remain author responsibilities in the submission declarations.
+
+\appendix
+\section{General-runtime capabilities and qualifications}
+\label{app:runtime}
+The broader repository retains episodic, semantic, procedural, and user-context memory interfaces. The profile schema has 21 heterogeneous fields. Its updater supports exponential moving averages on ten numeric fields at learning rate 0.1, while the intended perception path supplies formality, verbosity, and technical depth. Interaction-count confidence is $n/(n+10)$; the combined count/confidence gates make the effective trust threshold ten interactions. Two of the four otherwise fixed behavior settings, reflection frequency and retrieval breadth, are not exposed by the persona override schema. Four reasoning strategies are implemented; tree-of-thought and analogical reasoning remain enum values that raise an internal not-implemented error, converted by the orchestrator into a failed task response.
+
+The memory reranker is
+\begin{equation}
+ R_i=\left(1-\frac{\operatorname{rank}_0(i)}{N}\right)+0.3\sigma(u_i)+0.2\exp(-10^{-6}a_i),
+\end{equation}
+where $N$ is the candidate count, $\operatorname{rank}_0$ is zero-based candidate position, and $a_i$ is age in seconds. Its first term is a rank proxy because the store interface discards original cosine scores. Optional consolidation limits selected stores only when explicitly enabled; total storage growth is not established as sublinear. These mechanisms are outside the environmental comparison.
+
+Legacy text crystallization still creates progenitor outlines from episode signatures. The general orchestrator now requires trigger relevance and selects an eligible plugin before taking a shortcut; a mature but unrelated entry cannot qualify through its maturity bonus. The new trace-based workflow runtime uses explicit replay admission independently of those legacy activation thresholds. The two paths should not be conflated as autonomous learning of arbitrary tools.
+
+UCP, AP2, and A2UI remain repository adapters~\citep{ucpspec,ap2spec,a2uispec}. UCP uses process-local checkout and idempotency state; AP2 manages mandates and receipts without establishing payment settlement or cryptographic verification. A2UI exposes render, action, and surface routes. These interfaces, WebSocket access, distributed persistence, and general caller adaptation are not evaluated by the environmental workload.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
