@@ -48,12 +48,20 @@ export class RemoteMCPServer extends BaseMCPServer {
 
       this.registerTool(tool.name, tool.description ?? "", params, async (args) => {
         const callResult = await this.client.callTool({ name: tool.name, arguments: args });
+        if (callResult.isError) {
+          throw new Error((callResult.content ?? [])
+            .filter((c: any) => c.type === "text").map((c: any) => c.text).join("\n") || "Remote MCP tool error");
+        }
+        if (callResult.structuredContent !== undefined) return callResult.structuredContent;
         // MCP tool results are arrays of content blocks
         const texts = (callResult.content ?? [])
           .filter((c: any) => c.type === "text")
           .map((c: any) => c.text);
+        if ((callResult.content ?? []).some((c: any) => c.type !== "text")) {
+          return { content: callResult.content };
+        }
         return texts.length === 1 ? texts[0] : texts.join("\n");
-      });
+      }, { inputSchema: tool.inputSchema, outputSchema: tool.outputSchema });
     }
 
     this.logger.info(

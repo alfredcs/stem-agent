@@ -11,6 +11,8 @@ import type {
   PerceptionResult,
   DomainPersona,
   ReasoningStrategy,
+  ExecutionPlan,
+  ExecutionResult,
 } from "@stem-agent/shared";
 import {
   AgentResponseSchema,
@@ -28,6 +30,7 @@ import type { Principal } from "@stem-agent/shared";
 import type { ILLMClient } from "./llm/index.js";
 import { AnthropicLLMClient, NoOpLLMClient, CostGuardrail } from "./llm/index.js";
 import { SkillManager, InMemorySkillRegistry } from "./skills/index.js";
+import type { WorkflowHandler } from "./skills/validated-workflows.js";
 import { UtilityTracker } from "@stem-agent/memory-system";
 
 // ---------------------------------------------------------------------------
@@ -72,6 +75,7 @@ export class StemAgent implements IStemAgent {
     mcpManager: IMCPManager,
     memoryManager: IMemoryManager,
     persona?: DomainPersona,
+    private readonly options: { workflowHandler?: WorkflowHandler; llmClient?: ILLMClient } = {},
   ) {
     this.config = config;
     this.mcp = mcpManager;
@@ -101,6 +105,7 @@ export class StemAgent implements IStemAgent {
       llmClient = new NoOpLLMClient();
     }
 
+    if (options.llmClient) llmClient = options.llmClient;
     const isNoOp = llmClient instanceof NoOpLLMClient;
     const activeLlm = isNoOp ? undefined : llmClient;
 
@@ -145,8 +150,10 @@ export class StemAgent implements IStemAgent {
   async process(
     taskId: string,
     message: AgentMessage,
-    _principal?: Principal | null,
+    principal?: Principal | null,
   ): Promise<AgentResponse> {
+    if (principal) message = { ...message, callerId: principal.id };
+    if (this.options.workflowHandler) return this.options.workflowHandler.process(taskId, message, principal);
     this.log.info({ taskId }, "Processing message");
     this.costGuardrail.resetInteraction();
 
@@ -172,7 +179,8 @@ export class StemAgent implements IStemAgent {
       const adaptedBehavior = this.adapt(perception, callerProfile);
 
       // Phase 3: Skill check — try to short-circuit via acquired skills
-      const matchedSkills = await this.skillManager.matchSkills(perception);
+      const matchedSkills = (await this.skillManager.matchSkills(perception))
+        .filter((skill) => skill.maturity !== "progenitor" && skill.source === "plugin");
       let usedSkillId: string | undefined;
 
       let reasoningResult;
@@ -203,7 +211,10 @@ export class StemAgent implements IStemAgent {
       }
 
       // Phase 4: Execution
-      const executionResult = await this.execution.execute(plan, adaptedBehavior, String(message.content ?? ""));
+      plan = this.qualifyPlan(plan);
+      const executionResult = await this.execution.execute(plan, adaptedBehavior, String(message.content ?? ""), {
+        allowedTools: this.executionToolScope(scopedTools, principal),
+      });
 
       // Format response
       const response = AgentResponseSchema.parse({
@@ -223,10 +234,11 @@ export class StemAgent implements IStemAgent {
 
       // LEARN phase (async, non-blocking)
       // 1. Store episode (with rich actions for meaningful crystallization)
-      const executedToolNames = plan.steps
+      const executedToolNames = executionResult.stepResults
+        .filter((s) => s.success)
         .map((s) => s.toolName)
         .filter((n): n is string => typeof n === "string");
-      this.storeEpisode(taskId, message, response, perception, executedToolNames).catch((err) => {
+      this.storeEpisode(taskId, message, response, perception, executedToolNames, plan, executionResult).catch((err) => {
         this.log.warn({ err }, "Failed to store episode");
       });
 
@@ -288,7 +300,14 @@ export class StemAgent implements IStemAgent {
   async *stream(
     taskId: string,
     message: AgentMessage,
+    principal?: Principal | null,
   ): AsyncIterable<AgentResponse> {
+    if (principal) message = { ...message, callerId: principal.id };
+    if (this.options.workflowHandler) {
+      const response = await this.options.workflowHandler.process(taskId, message, principal);
+      yield { ...response, metadata: { ...response.metadata, phase: "execution" } };
+      return;
+    }
     try {
       // Phase 1: Perception
       const perception = await this.perception.perceive(message, this.toolNames);
@@ -317,7 +336,8 @@ export class StemAgent implements IStemAgent {
       const adaptedBehavior = this.adapt(perception, callerProfile);
 
       // Phase 3: Skill check
-      const matchedSkills = await this.skillManager.matchSkills(perception);
+      const matchedSkills = (await this.skillManager.matchSkills(perception))
+        .filter((skill) => skill.maturity !== "progenitor" && skill.source === "plugin");
       let usedSkillId: string | undefined;
       let reasoningResult;
       let plan;
@@ -362,7 +382,19 @@ export class StemAgent implements IStemAgent {
       }
 
       // Phase 4: Execution
-      const executionResult = await this.execution.execute(plan, adaptedBehavior, String(message.content ?? ""));
+      plan = this.qualifyPlan(plan);
+      const executionResult = await this.execution.execute(plan, adaptedBehavior, String(message.content ?? ""), {
+        allowedTools: this.executionToolScope(scopedTools, principal),
+      });
+      // Start recording before yielding the terminal event: consumer cancellation
+      // after that event must not prevent the episode from being recorded.
+      const recordedResponse = AgentResponseSchema.parse({
+        id: randomUUID(), status: executionResult.success ? "completed" : "failed",
+        content: executionResult.finalResult ?? reasoningResult.conclusion,
+      });
+      this.storeEpisode(taskId, message, recordedResponse, perception,
+        executionResult.stepResults.filter((s) => s.success).map((s) => s.toolName).filter((s): s is string => !!s),
+        plan, executionResult).catch((err) => this.log.warn({ err }, "Failed to store stream episode"));
       yield AgentResponseSchema.parse({
         id: randomUUID(),
         status: executionResult.success ? "completed" : "failed",
@@ -543,6 +575,21 @@ export class StemAgent implements IStemAgent {
     return tools.filter((t) => allow.has(t.name));
   }
 
+  private executionToolScope(tools: MCPTool[], principal?: Principal | null): string[] {
+    return tools.filter((tool) => !principal || principal.permissions.includes("*")
+      || principal.permissions.includes(`tool:${tool.serverName}/${tool.name}`))
+      .map((tool) => `${tool.serverName}/${tool.name}`);
+  }
+
+  private qualifyPlan(plan: ExecutionPlan): ExecutionPlan {
+    return { ...plan, steps: plan.steps.map((step) => {
+      if (step.actionType !== "tool_call" || step.serverName) return step;
+      const candidates = this.tools.filter((tool) => tool.name === step.toolName);
+      // Unknown or ambiguous names remain unqualified and fail the capability check.
+      return candidates.length === 1 ? { ...step, serverName: candidates[0].serverName } : step;
+    }) };
+  }
+
   /** Update utility scores for all retrieved memories based on outcome reward. */
   private async updateRetrievedUtilities(ids: string[], reward: number): Promise<void> {
     for (const id of ids) {
@@ -609,6 +656,8 @@ export class StemAgent implements IStemAgent {
     response: AgentResponse,
     perception?: PerceptionResult,
     toolNames?: string[],
+    plan?: ExecutionPlan,
+    executionResult?: ExecutionResult,
   ): Promise<void> {
     const actions: string[] = [];
     if (perception?.intent) actions.push(`intent:${perception.intent}`);
@@ -632,6 +681,7 @@ export class StemAgent implements IStemAgent {
       outcome: response.status,
       importance: response.status === "completed" ? 0.5 : 0.7,
       summary: `Task ${taskId}: ${response.status}`,
+      executionTrace: plan && executionResult ? { plan, result: executionResult, inputs: {} } : undefined,
     });
   }
 }

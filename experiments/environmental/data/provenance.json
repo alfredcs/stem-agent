@@ -1,0 +1,53 @@
+{
+  "attribution": "US Environmental Protection Agency, Air Quality System (AQS), AirData.",
+  "controlled_revision": "The revised oracle adds 2 ug/m3 to qualifying observations; this is injected, not an EPA revision.",
+  "data_policy_url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+  "files": {
+    "observations.json": "d0e7e72a593b41f8970d15b82791308d6e5cd21961a0d9a9010341c912352f18",
+    "oracle.json": "6a1704452bb25e3ddc789612862c0c44f5633c21b3e79cf7ec13246d880dbd7d",
+    "tasks.json": "3661133fdb1ddf3f97896e85f96d516d3f5fe2b7429d4862a5cfa3a942755b69"
+  },
+  "parameter": "88101: PM2.5 local conditions",
+  "quality_rule": "Daily observation coverage >=75%, nonnegative mean, Event Type=None, blank pollutant standard; daily summaries of 1 HOUR samples.",
+  "redistribution_note": "Federal public data reproduced with attribution; no EPA endorsement. Excludes images/logos and third-party content.",
+  "retrieval_date_precision": "day",
+  "retrieved_at_utc": "2026-09-10T00:00:00Z",
+  "rows": 8592,
+  "source_archive_sha256": "409c2d884935bd0a4099d640b7c526ecb0af1d3aac049697e34c2f9f69dbe91d",
+  "source_url": "https://aqs.epa.gov/aqsweb/airdata/daily_88101_2024.zip",
+  "splits": {
+    "evaluation": 144,
+    "induction": 18,
+    "validation": 18
+  },
+  "state": "California",
+  "station_selection": "First 24 lexicographic sites meeting the documented coverage criteria, one POC per site.",
+  "stations": [
+    "06-001-0009-3",
+    "06-001-0011-3",
+    "06-001-0012-3",
+    "06-001-0013-3",
+    "06-001-0015-3",
+    "06-007-0008-3",
+    "06-009-0001-3",
+    "06-011-1002-3",
+    "06-013-0002-3",
+    "06-013-1004-3",
+    "06-019-0011-3",
+    "06-019-2009-3",
+    "06-019-2016-3",
+    "06-019-5001-3",
+    "06-019-5025-3",
+    "06-025-0005-3",
+    "06-025-0007-3",
+    "06-025-1003-3",
+    "06-027-0002-1",
+    "06-027-1003-3",
+    "06-029-0010-3",
+    "06-029-0018-1",
+    "06-029-0020-3",
+    "06-031-0004-8"
+  ],
+  "threshold": "10 ug/m3 is a user-specified comparison parameter, not a regulatory or clinical classification.",
+  "year": 2024
+}

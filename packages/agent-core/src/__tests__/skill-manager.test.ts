@@ -36,6 +36,11 @@ function createPerception(overrides: Partial<PerceptionResult> = {}): Perception
 }
 
 describe("InMemorySkillRegistry", () => {
+  it("does not admit an unrelated mature skill through its maturity bonus", async () => {
+    const registry = new InMemorySkillRegistry();
+    await registry.register(createSkill({ maturity: "mature" }));
+    expect(await registry.match("calculate", "arithmetic")).toEqual([]);
+  });
   it("registers and retrieves a skill", async () => {
     const registry = new InMemorySkillRegistry();
     const skill = createSkill();

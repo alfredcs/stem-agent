@@ -141,7 +141,7 @@ describe("ExecutionEngine", () => {
   });
 
   describe("fallback actions", () => {
-    it("uses fallback when step fails and fallback is defined", async () => {
+    it("reports a textual fallback without treating it as task success", async () => {
       const callTool = vi.fn().mockResolvedValue({
         toolName: "search",
         success: false,
@@ -168,7 +168,8 @@ describe("ExecutionEngine", () => {
         }),
       );
 
-      expect(result.success).toBe(true);
+      expect(result.success).toBe(false);
+      expect(result.stepResults[0].status).toBe("fallback");
       expect(result.stepResults[0].data).toContain("FALLBACK");
     });
   });

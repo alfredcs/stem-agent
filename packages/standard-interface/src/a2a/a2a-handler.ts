@@ -115,6 +115,8 @@ export class A2AHandler {
       content: this.extractContent(params),
       contentType: (params.contentType as string) ?? "text/plain",
       metadata: (params.metadata as Record<string, unknown>) ?? {},
+      callerId: principal?.id ?? (typeof params.callerId === "string" ? params.callerId : undefined),
+      sessionId: typeof params.sessionId === "string" ? params.sessionId : undefined,
       timestamp: Date.now(),
     };
 
@@ -153,6 +155,8 @@ export class A2AHandler {
       content: this.extractContent(params),
       contentType: (params.contentType as string) ?? "text/plain",
       metadata: (params.metadata as Record<string, unknown>) ?? {},
+      callerId: principal?.id ?? (typeof params.callerId === "string" ? params.callerId : undefined),
+      sessionId: typeof params.sessionId === "string" ? params.sessionId : undefined,
       timestamp: Date.now(),
     };
 
@@ -170,7 +174,7 @@ export class A2AHandler {
     res.flushHeaders();
 
     try {
-      for await (const chunk of this.agent.stream(taskId, message)) {
+      for await (const chunk of this.agent.stream(taskId, message, principal)) {
         const event = {
           jsonrpc: "2.0",
           id: jsonrpcId,
