@@ -8,13 +8,15 @@
   "journal_submitted": false,
   "public_release_pushed": false,
   "pending": [
-    "Copyright-holder choice and authorization of code license",
-    "Author affiliations, contributions, funding, conflicts, and final coauthor approval",
+    "Author contributions, funding, conflicts, and final coauthor approval",
     "Employer/institutional release requirements",
     "Status of EMNLP drafts and any concurrent submission",
     "Current journal article type, format, fees, preprint and assistance policies",
     "Public release/archive and author posting of aligned arXiv replacement"
   ],
   "runtime_source_revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
-  "local_release_tag": "paper-env-2026-09-10"
+  "local_release_tag": "paper-env-2026-09-11",
+  "software_license": "Apache-2.0",
+  "author_affiliations_and_emails_confirmed": true,
+  "confirmations_recorded_on": "2026-09-11"
 }

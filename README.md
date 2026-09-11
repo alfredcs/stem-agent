@@ -172,4 +172,4 @@ npm run clean        # Remove dist directories
 
 ## License
 
-A software license is awaiting the authors' selection; no open-source grant is currently asserted. See [author declarations](./docs/paper/author_declarations.md). Third-party dependencies retain their own licenses.
+The STEM Agent software is licensed under the [Apache License, Version 2.0](./LICENSE) (SPDX: Apache-2.0). Third-party dependencies and datasets retain their own terms.

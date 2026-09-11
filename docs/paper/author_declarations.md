@@ -1,12 +1,12 @@
 # Author declarations for the revised submission
 
-The revision is authorized. Final author approval and the factual declarations below are separate from permission to edit the paper. No funding, conflict, contribution, licensing, or exclusive-submission answer has been inferred.
+The software license and both authors' current affiliations and email addresses were confirmed on September 11, 2026. Final author approval and the remaining factual declarations are separate from permission to edit the paper. No funding, conflict, contribution, institutional-release, or exclusive-submission answer has been inferred.
 
 | Declaration | Status / response |
 | --- | --- |
 | Author order | Alfred Shen; Aaron H. Shen, retained from the supplied manuscript; final coauthor approval pending |
-| Alfred's affiliation and correspondence | Amazon, Seattle; alfreshe@amazon.com, retained pending confirmation |
-| Aaron's affiliation and address | Department of Computer Science, UCLA; aaronshen321@g.ucla.edu, retained from supplied details |
+| Alfred's affiliation and correspondence | Confirmed September 11, 2026: Amazon, Seattle, WA, USA; alfreshe@amazon.com |
+| Aaron's affiliation and address | Confirmed September 11, 2026: Department of Computer Science, University of California, Los Angeles, Los Angeles, CA, USA; aaronshen321@g.ucla.edu |
 | Alfred's contributions | Author response required |
 | Aaron's contributions | Author response required |
 | Both authors' approval of final manuscript | Author attestations required |
@@ -16,8 +16,8 @@ The revision is authorized. Final author approval and the factual declarations b
 | Status of EMNLP drafts / any concurrent submission | Author response required; local draft filenames do not establish submission or withdrawal |
 | Employer/institutional release | Author response required |
 | ORCIDs, if required | Author response required |
-| Software license | Choice requested; pending copyright-holder authorization |
-| Permanent public source archive / release | Runtime revision cca9e684c676; local release tag paper-env-2026-09-10 and checksummed supplement prepared; public publication/archive identifier pending |
+| Software license | Confirmed September 11, 2026: Apache License, Version 2.0 (SPDX: Apache-2.0); LICENSE supplied with the software |
+| Permanent public source archive / release | Runtime revision cca9e684c676; licensed local release tag paper-env-2026-09-11 and checksummed supplement prepared; public publication/archive identifier pending |
 | Data and ethics | Public EPA environmental observations plus controlled synthetic faults; no participant, patient, animal, or clinical intervention reported |
 | Journal format, fees, and disclosure requirements | Current instructions remain unverified because the site blocks automated access |
 

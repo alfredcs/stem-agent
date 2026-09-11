@@ -40,6 +40,7 @@ names = [
     'build_supplement.py', 'package_submission.py', 'supplement/README.md', 'supplement/reproduce.py',
 ]
 files = [HERE / name for name in names]
+files.append(ROOT / 'LICENSE')
 files.extend(p for p in (HERE / 'validation').glob('*') if p.suffix in {'.json', '.log', '.tex'})
 files.extend(p for p in DIST.glob('*') if p.is_file() and (p.name.endswith('.tar.gz') or p.name.endswith('.sha256')))
 archive = HERE / 'stem_agent_publication_bundle.zip'

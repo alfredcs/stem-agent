@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-10T23:39:17.051698+00:00",
+  "checked_at_utc": "2026-09-11T14:49:10.901485+00:00",
   "compiled": true,
   "pdf_pages": 15,
   "source_payload_sha256": {
@@ -9,10 +9,10 @@
     "architecture.pdf": "cfbb6a309157229a99b5f1753cf69c8287687e6da1367db24bc6b2d66d0a6566",
     "cognitive_pipeline.tex": "98c4c635fe9a4b3fc106ce66423f83a1e0c94af15d8b59550a2c22c229e11647",
     "correctness.pdf": "e798315bf73bc0dcb16e6a613d798e4545d89b9df8168d0963485ee651c5465c",
-    "preprint_changes.md": "2384546dc614f3611b19d824e49b631183024d308fc8f0bba03c8a52fb304338",
+    "preprint_changes.md": "7b95338cb7899aba32e13ee91feeb8c2d8fc81c673e273eed85e361b61786af0",
     "references.bib": "ad8c4aa79920c47923646af5e0be2cd362580661445c592887cac23e6f8a1701",
     "results_generated.tex": "61d321106764034d535f2045ef111789233aa4a5eefc9a44415110d0c26b396a",
-    "stem_agent.tex": "4b45eee9e41ce7676f7d48905f604bac67c430cd8a4844cfa61282aa5dca8d8e"
+    "stem_agent.tex": "d546b690ab919284bd7c0734fc28b7dee2634747280b3260a4278755b7700ff0"
   },
   "posted": false
 }

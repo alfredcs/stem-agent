@@ -1,6 +1,7 @@
 {
   "name": "stem-agent",
   "version": "0.1.1",
+  "license": "Apache-2.0",
   "private": true,
   "description": "STEM Agent — Self-adapting, Tool-enabled, Extensible, Multi-agent System",
   "type": "module",

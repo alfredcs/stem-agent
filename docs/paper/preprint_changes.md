@@ -10,6 +10,6 @@ The earlier public version was submitted March 22, 2026. The replacement prepare
 - Retracts unsupported sublinear total-memory-growth claims. Optional store caps do not establish that property.
 - Separates legacy text candidates from the new executable workflow path and independent replay admission.
 - Replaces older test counts with the revised source's recorded validation; test runtime is never presented as agent inference latency.
-- Adds the preprint disclosure, source/data manifests, independent numerical labels, and reproducible analysis. Author declarations and code licensing remain subject to author confirmation.
+- Adds the preprint disclosure, source/data manifests, independent numerical labels, and reproducible analysis. The software is licensed under Apache-2.0, and both authors' affiliations and email addresses were confirmed on September 11, 2026. The remaining author declarations still require completion.
 
 Post the prepared arXiv source archive only after author approval and resolution of any concurrent-submission obligations. Historical local EMNLP drafts are not evidence that an EMNLP submission occurred or did not occur; their status requires the authors' answer.

@@ -11,7 +11,7 @@
   "environment": "Provider credentials and region settings removed; no-op/mocked inference.",
   "scope": "Component tests and one official-SDK MCP integration check. Environmental benchmark results are recorded separately.",
   "snapshot_identity": "The source-manifest hashes, rather than the baseline revision alone, identify the tested snapshot.",
-  "source_manifest_sha256": "58228b5b2a1ed0095fea9ee105ce3ce302081725bd108a2d9c8d75b063659ddd",
+  "source_manifest_sha256": "ba7f9e51b4fb0cb87e0dec625acc2eaf1f2c28f10e62a8e8109cc3c237c8359b",
   "workspaces": [
     {
       "package": "mcp-integration",
@@ -95,5 +95,12 @@
     "failed": 0,
     "pending": 0
   },
-  "success": true
+  "success": true,
+  "validation_source_manifest_sha256": "58228b5b2a1ed0095fea9ee105ce3ce302081725bd108a2d9c8d75b063659ddd",
+  "distribution_metadata_update": {
+    "recorded_at_utc": "2026-09-11T14:45:59.789196+00:00",
+    "evidence": "docs/paper/validation/license_update.json",
+    "changes": "Apache-2.0 metadata only",
+    "tests_rerun": false
+  }
 }

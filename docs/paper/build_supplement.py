@@ -30,12 +30,13 @@ def main():
             raise SystemExit(f"Unsafe archive path: {relative}")
         files[relative] = path.read_bytes()
 
-    # Every source/configuration file in the recorded source manifest is
-    # supplied and must still match the tested snapshot.
+    # Every input must match the distribution manifest. Any license-only
+    # metadata refresh is documented separately in validation/license_update.json,
+    # preserving the original execution dates and evidence hashes.
     for relative, digest in source_manifest.items():
         path = ROOT / relative
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            raise SystemExit(f"Source changed since the recorded test run: {relative}")
+            raise SystemExit(f"Source differs from the validated distribution manifest: {relative}")
         add(path)
     for relative in ("tsconfig.json", "tsconfig.base.json", "tsconfig.domains.json",
                      "shared/tsconfig.json", "shared/package.json"):
@@ -81,6 +82,7 @@ def main():
         "recorded_run_utc": summary["recorded_at_utc"],
         "source_manifest_sha256": summary["source_manifest_sha256"],
         "expected_totals": summary["totals"],
+        "software_license": json.loads((ROOT / "package.json").read_text()).get("license"),
         "scope": "Component tests, official-SDK MCP integration, and a deterministic environmental benchmark with 24,192 local HTTP requests; no model inference.",
         "source_complete": True,
         "dependencies_included": False,

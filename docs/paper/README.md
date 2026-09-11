@@ -80,9 +80,11 @@ drafts. The old manuscript and records are preserved under `history/` locally.
 
 ## Submission status
 
-The revised materials are prepared for author review. Licensing, final author
-attestations, the EMNLP-draft status, and current journal instructions remain
-pending as listed in `author_declarations.md`. The journal website returned an
+The software is licensed under [Apache-2.0](../../LICENSE). Both authors'
+affiliations and email addresses were confirmed on September 11, 2026. Final
+author attestations, contributions, funding, conflicts, institutional release,
+the EMNLP-draft status, and current journal instructions remain pending as listed
+in `author_declarations.md`. The journal website returned an
 HTTP 403 challenge; formatting, fees, and current submission policy have not been
 verified. A local release/tag is not a published or permanently archived release.
 No journal submission, email, arXiv replacement, or public push has been made.

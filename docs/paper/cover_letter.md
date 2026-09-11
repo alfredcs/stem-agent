@@ -1,4 +1,4 @@
-September 10, 2026
+September 11, 2026
 
 Editors
 Journal of Biomedical Research & Environmental Sciences
@@ -13,7 +13,9 @@ Supplement S1 contains source, locked dependency metadata, data provenance, froz
 
 An earlier architecture preprint is public at https://arxiv.org/abs/2603.22359v1, submitted March 22, 2026. This revision adds the mechanism and environmental evaluation and explicitly corrects unsupported earlier descriptions of profile learning, skill execution, and memory growth. The enclosed change note explains those differences.
 
-Before this draft is sent, the authors must complete the separate declarations concerning contributions, affiliations, funding, conflicts, institutional release, and the status of historical EMNLP drafts. No assertion of exclusive submission or final coauthor approval is made in this draft.
+The software is licensed under the Apache License, Version 2.0, and the source supplement includes the license text. Both authors' affiliations and email addresses have been confirmed.
+
+Before this draft is sent, the authors must complete the separate declarations concerning contributions, funding, conflicts, institutional release, and the status of historical EMNLP drafts. No assertion of exclusive submission or final coauthor approval is made in this draft.
 
 The journal's current automated submission guidance was inaccessible during preparation. Please advise on the appropriate article category and current submission requirements. The earlier invitation's September 2025 deadline is not treated as a current deadline.
 

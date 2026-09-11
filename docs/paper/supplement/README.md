@@ -59,6 +59,6 @@ corruption failures and repeated replay during outages.
 EPA attribution, source URL, archive digest, data-policy link, and redistribution
 notes are in `experiments/environmental/data/provenance.json`. Synthetic offsets
 and faults are labeled separately from original observations. No EPA endorsement
-is implied. Software-license selection awaits the copyright holders' answer;
-this supplement does not invent a license grant. Dependencies retain their own
-licenses.
+is implied. The STEM Agent software is licensed under the Apache License,
+Version 2.0 (SPDX: Apache-2.0); the complete text is supplied in `LICENSE`.
+Dependencies and third-party data retain their own terms.

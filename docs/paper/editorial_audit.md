@@ -19,10 +19,16 @@ what was verified. OpenReview browser/API challenges are recorded as unavailable
 not silently counted as successful publication verification. Rolling protocol
 citations identify consulted documentation rather than claim a launch year.
 
-The author list and affiliations are retained from supplied material. Final
-author approval, contributions, funding, conflicts, licensing, institutional
-release, and concurrent-submission status are not inferred. AI assistance is
+The author list is retained from supplied material. Apache-2.0 licensing and both
+authors' affiliations and email addresses were confirmed on September 11, 2026.
+Final author approval, contributions, funding, conflicts, institutional release,
+and concurrent-submission status are not inferred. AI assistance is
 explicitly documented in the author-declaration draft.
+
+The September 11 update changes licensing metadata and author declarations.
+Runtime code, dependency resolutions, data, and measured outcomes are unchanged.
+`validation/license_update.json` records the manifest refresh; the original
+test and experiment execution dates are retained, with no claim of a new run.
 
 Final document checks and source-distribution reproduction results are written
 to `validation/` after rebuilding. Earlier checks describing the 575-test

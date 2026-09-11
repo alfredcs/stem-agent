@@ -18,7 +18,7 @@
     "packages/standard-interface/src/rest/rest-router.ts": "fea18fcc84361b6bd9aa2cd56d6970f8a16c32a050e7035e2a7041912e1b6c15",
     "packages/standard-interface/src/a2a/a2a-handler.ts": "a58e2cf6075492fad4e7e7a506c68b6c05ea6e53beed0eaaaeb53e5a98666551",
     "packages/standard-interface/src/ag-ui/ag-ui-handler.ts": "e79af66566f4eee8dbb31fdc19de065ad3dc8ae0b6f9fb1f9b3f285e3714c9e2",
-    "package-lock.json": "feaff97a27eb752a413e79327fd9d14539ca3134ba6f30fb24cb9598be1f3789"
+    "package-lock.json": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c"
   },
   "dataHashes": {
     "observations.json": "d0e7e72a593b41f8970d15b82791308d6e5cd21961a0d9a9010341c912352f18",
@@ -30,5 +30,16 @@
     "a2a": "local legacy tasks/send adapter",
     "agui": "repository event schema",
     "rest": "v1"
-  }
+  },
+  "sourceMetadataUpdates": [
+    {
+      "recordedAt": "2026-09-11T14:45:59.789196+00:00",
+      "file": "package-lock.json",
+      "previousSha256": "feaff97a27eb752a413e79327fd9d14539ca3134ba6f30fb24cb9598be1f3789",
+      "currentSha256": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c",
+      "change": "First-party Apache-2.0 metadata only",
+      "dependencyResolutionsUnchanged": true,
+      "measurementsRerun": false
+    }
+  ]
 }

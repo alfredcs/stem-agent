@@ -31,6 +31,8 @@ fees, preprint policy, and assistance policy are unverified. Historical venue
 concerns are documented in the assessment; no acceptance probability is asserted.
 
 ArXiv v1 is disclosed and corrections are explicit. An aligned source package is
-prepared for author posting. Code licensing, public release, institutional release,
-EMNLP status, and final author declarations must be resolved before submission.
+prepared for author posting. Apache-2.0 licensing and both authors' current
+affiliations and email addresses were confirmed on September 11, 2026. Public
+release, institutional release, EMNLP status, and the remaining author declarations
+must be resolved before submission.
 Nothing has been emailed, submitted, posted, or pushed publicly.
