@@ -2,7 +2,8 @@ import { z } from "zod";
 // ---------------------------------------------------------------------------
 // MCP Tool and Server types (from design doc Sec 4)
 // ---------------------------------------------------------------------------
-export const MCPTransport = z.enum(["stdio", "sse"]);
+// "sse" is a retained configuration alias for the remote Streamable HTTP client.
+export const MCPTransport = z.enum(["stdio", "sse", "streamable-http"]);
 export const MCPServerConfigSchema = z.object({
     name: z.string(),
     transport: MCPTransport,
@@ -24,6 +25,8 @@ export const MCPToolSchema = z.object({
     description: z.string(),
     parameters: z.array(MCPToolParameterSchema).default([]),
     serverName: z.string(),
+    inputSchema: z.record(z.unknown()).optional(),
+    outputSchema: z.record(z.unknown()).optional(),
 });
 export const MCPToolResultSchema = z.object({
     toolName: z.string(),

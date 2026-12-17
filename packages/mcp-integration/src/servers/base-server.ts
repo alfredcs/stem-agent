@@ -9,6 +9,8 @@ import {
   BaseError,
 } from "@stem-agent/shared";
 import { MCPToolExecutionError, MCPToolNotFoundError } from "../errors.js";
+import { Ajv, type ValidateFunction } from "ajv";
+import { Ajv2020 } from "ajv/dist/2020.js";
 
 /** Handler function invoked when a tool is called. */
 export type ToolHandler = (
@@ -21,6 +23,10 @@ interface ToolEntry {
   description: string;
   parameters: MCPToolParameter[];
   handler: ToolHandler;
+  inputSchema?: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
+  validateInput?: ValidateFunction;
+  validateOutput?: ValidateFunction;
 }
 
 /**
@@ -35,6 +41,13 @@ export abstract class BaseMCPServer {
   protected readonly logger: Logger;
   private readonly tools = new Map<string, ToolEntry>();
   private running = false;
+  private readonly ajv = new Ajv({ strict: false, allErrors: true });
+  private readonly ajv2020 = new Ajv2020({ strict: false, allErrors: true });
+
+  private compileSchema(schema: Record<string, unknown>): ValidateFunction {
+    return typeof schema.$schema === "string" && schema.$schema.includes("2020-12")
+      ? this.ajv2020.compile(schema) : this.ajv.compile(schema);
+  }
 
   constructor(config: MCPServerConfig, logger?: Logger) {
     this.config = config;
@@ -95,6 +108,8 @@ export abstract class BaseMCPServer {
       description: t.description,
       parameters: t.parameters,
       serverName: this.name,
+      ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}),
+      ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
     }));
   }
 
@@ -113,7 +128,13 @@ export abstract class BaseMCPServer {
 
     const start = performance.now();
     try {
+      if (entry.validateInput && !entry.validateInput(args)) {
+        throw new Error(`Invalid tool arguments: ${this.ajv.errorsText(entry.validateInput.errors)}`);
+      }
       const data = await entry.handler(args);
+      if (entry.validateOutput && !entry.validateOutput(data)) {
+        throw new Error(`Invalid tool output: ${this.ajv.errorsText(entry.validateOutput.errors)}`);
+      }
       return {
         toolName,
         success: true,
@@ -145,11 +166,16 @@ export abstract class BaseMCPServer {
     description: string,
     parameters: MCPToolParameter[],
     handler: ToolHandler,
+    schemas?: { inputSchema?: Record<string, unknown>; outputSchema?: Record<string, unknown> },
   ): void {
     if (this.tools.has(name)) {
       throw new MCPToolExecutionError(name, `Tool "${name}" already registered on "${this.name}"`);
     }
-    this.tools.set(name, { name, description, parameters, handler });
+    this.tools.set(name, {
+      name, description, parameters, handler, ...schemas,
+      validateInput: schemas?.inputSchema ? this.compileSchema(schemas.inputSchema) : undefined,
+      validateOutput: schemas?.outputSchema ? this.compileSchema(schemas.outputSchema) : undefined,
+    });
     this.logger.debug({ tool: name }, "registered tool");
   }
 

@@ -11,6 +11,22 @@ workspaces (`stem-agent` root, `@stem-agent/shared`, `@stem-agent/agent-core`,
 
 ---
 
+## Research revision — 2026-09-10
+
+- Adds dependency-scoped replay admission for explicitly parameterized workflows,
+  preserving ordered tool traces, independent calibration verdicts, and scope/version fingerprints.
+- Adds public EPA observations and an independently scored environmental evaluation:
+  144 held-out tasks, seven policies, eight conditions, and three HTTP paths.
+- Corrects execution success for skipped/fallback steps, supplies predecessor evidence,
+  and keeps goals/failure counters local to each execution.
+- Enforces relevance before maturity and tool capabilities at execution; forwards identity
+  through the evaluated HTTP paths. Legacy text crystallization remains distinct.
+- Names remote MCP Streamable HTTP explicitly, retains the `sse` alias, preserves schemas
+  and structured results, and propagates remote tool-error flags.
+- Revises the manuscript, bibliography, preprint disclosure, figures, and source supplement.
+  The study reports undeclared-corruption failures and repeated validation during outages;
+  it makes no live-model performance or clinical-validity claim.
+
 ## [0.1.2] — 2026-05-05
 
 Enterprise readiness release. Ships **industry personas**, **deployment

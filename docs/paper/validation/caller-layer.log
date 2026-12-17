@@ -1,0 +1,5 @@
+
+> @stem-agent/caller-layer@0.1.1 test
+> vitest run --reporter=json --outputFile=/codes/agents/stem-agent/docs/paper/validation/caller-layer.json
+
+JSON report written to /codes/agents/stem-agent/docs/paper/validation/caller-layer.json

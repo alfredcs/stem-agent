@@ -236,7 +236,7 @@ export function restRouter(deps: RestRouterDeps): Router {
         "Connection": "keep-alive",
       });
 
-      for await (const response of agent.stream(taskId, agentMessage)) {
+      for await (const response of agent.stream(taskId, agentMessage, (req as AuthenticatedRequest).principal ?? null)) {
         res.write(`data: ${JSON.stringify(response)}\n\n`);
       }
       res.write("data: [DONE]\n\n");

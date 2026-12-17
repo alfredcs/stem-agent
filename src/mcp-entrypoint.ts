@@ -79,7 +79,7 @@ async function main() {
   const mcpManager = new MCPManager({
     configs: mcpConfigs,
     serverFactory: async (cfg: MCPServerConfig): Promise<BaseMCPServer> => {
-      if (cfg.transport === "sse" && cfg.url) {
+      if ((cfg.transport === "streamable-http" || cfg.transport === "sse") && cfg.url) {
         return new RemoteMCPServer(cfg);
       }
       throw new Error(`Unsupported transport "${cfg.transport}" for "${cfg.name}"`);

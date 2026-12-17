@@ -1,5 +1,7 @@
 import { createLogger, BaseError, } from "@stem-agent/shared";
 import { MCPToolExecutionError, MCPToolNotFoundError } from "../errors.js";
+import { Ajv } from "ajv";
+import { Ajv2020 } from "ajv/dist/2020.js";
 /**
  * Abstract base class for all MCP servers in this layer.
  *
@@ -12,6 +14,12 @@ export class BaseMCPServer {
     logger;
     tools = new Map();
     running = false;
+    ajv = new Ajv({ strict: false, allErrors: true });
+    ajv2020 = new Ajv2020({ strict: false, allErrors: true });
+    compileSchema(schema) {
+        return typeof schema.$schema === "string" && schema.$schema.includes("2020-12")
+            ? this.ajv2020.compile(schema) : this.ajv.compile(schema);
+    }
     constructor(config, logger) {
         this.config = config;
         this.logger = logger ?? createLogger(`mcp-server:${config.name}`);
@@ -65,6 +73,8 @@ export class BaseMCPServer {
             description: t.description,
             parameters: t.parameters,
             serverName: this.name,
+            ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}),
+            ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
         }));
     }
     /**
@@ -78,7 +88,13 @@ export class BaseMCPServer {
         }
         const start = performance.now();
         try {
+            if (entry.validateInput && !entry.validateInput(args)) {
+                throw new Error(`Invalid tool arguments: ${this.ajv.errorsText(entry.validateInput.errors)}`);
+            }
             const data = await entry.handler(args);
+            if (entry.validateOutput && !entry.validateOutput(data)) {
+                throw new Error(`Invalid tool output: ${this.ajv.errorsText(entry.validateOutput.errors)}`);
+            }
             return {
                 toolName,
                 success: true,
@@ -104,11 +120,15 @@ export class BaseMCPServer {
      * Register a tool that this server provides.
      * Called during {@link initialize}.
      */
-    registerTool(name, description, parameters, handler) {
+    registerTool(name, description, parameters, handler, schemas) {
         if (this.tools.has(name)) {
             throw new MCPToolExecutionError(name, `Tool "${name}" already registered on "${this.name}"`);
         }
-        this.tools.set(name, { name, description, parameters, handler });
+        this.tools.set(name, {
+            name, description, parameters, handler, ...schemas,
+            validateInput: schemas?.inputSchema ? this.compileSchema(schemas.inputSchema) : undefined,
+            validateOutput: schemas?.outputSchema ? this.compileSchema(schemas.outputSchema) : undefined,
+        });
         this.logger.debug({ tool: name }, "registered tool");
     }
     /** Optional cleanup hook called by {@link stop}. Override as needed. */

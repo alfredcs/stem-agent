@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="845" viewBox="0 0 1100 845">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9" fill="#334155"/></marker></defs>
+<rect width="1100" height="845" fill="white"/>
+<rect x="40" y="25" width="300" height="95" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="190.0" y="56" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">REST</text>
+<text x="190.0" y="87" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">POST /api/v1/chat</text>
+<rect x="400" y="25" width="300" height="95" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="550.0" y="56" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Legacy A2A</text>
+<text x="550.0" y="87" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">tasks/send</text>
+<rect x="760" y="25" width="300" height="95" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="910.0" y="56" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">AG-UI</text>
+<text x="910.0" y="87" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Server-sent events</text>
+<path d="M190 120 L190 148 L390 148 L390 169" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M550 120 L550 169" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M910 120 L910 148 L710 148 L710 169" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="230" y="170" width="640" height="90" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="550.0" y="201" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Configured StemAgent workflow handler</text>
+<text x="550.0" y="232" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Canonical task inputs and host-supplied execution scope</text>
+<path d="M550 260 L550 309" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="310" width="300" height="150" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="190.0" y="341" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Executable candidate</text>
+<text x="190.0" y="372" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Ordered tool traces</text>
+<text x="190.0" y="397" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Explicit input/output bindings</text>
+<text x="190.0" y="422" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Separate calibration tasks</text>
+<rect x="400" y="310" width="300" height="150" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="550.0" y="341" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Replay admission</text>
+<text x="550.0" y="372" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Fingerprint → cached evidence</text>
+<text x="550.0" y="397" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Miss → execute and verify</text>
+<text x="550.0" y="422" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Reject or admit</text>
+<rect x="760" y="310" width="300" height="150" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="910.0" y="341" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Declared dependencies</text>
+<text x="910.0" y="372" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Tool schemas and data versions</text>
+<text x="910.0" y="397" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Quality policy and verifier</text>
+<text x="910.0" y="422" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Current tool capabilities</text>
+<path d="M340 385 L399 385" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M760 385 L702 385" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M550 460 L550 519" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="588" y="497" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#152238">admitted</text>
+<rect x="400" y="520" width="300" height="100" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="550.0" y="551" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Execution engine</text>
+<text x="550.0" y="582" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Bind → authorize → execute</text>
+<rect x="40" y="520" width="300" height="100" rx="8" fill="#f4f4f4" stroke="#55758d" stroke-width="1.6"/>
+<text x="190.0" y="551" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Evidence log</text>
+<text x="190.0" y="582" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Replay verdicts and step outcomes</text>
+<path d="M400 560 L342 560" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="760" y="520" width="300" height="100" rx="8" fill="#f4f4f4" stroke="#55758d" stroke-width="1.6"/>
+<text x="910.0" y="551" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Separate remote check</text>
+<text x="910.0" y="582" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Official MCP SDK</text>
+<text x="910.0" y="607" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Streamable HTTP fixture</text>
+<path d="M550 620 L550 684" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="685" width="740" height="100" rx="8" fill="#eef5fa" stroke="#55758d" stroke-width="1.6"/>
+<text x="550.0" y="716" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#152238">Environmental tools through the MCP manager</text>
+<text x="550.0" y="747" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="normal" text-anchor="middle" fill="#152238">Read archived observations → normalize/filter → aggregate with provenance</text>
+<text x="550" y="815" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#152238">Benchmark tools run locally on public EPA records; no model inference.</text>
+</svg>

@@ -1,0 +1,5 @@
+
+> @stem-agent/mcp-integration@0.1.1 test
+> vitest run --reporter=json --outputFile=/codes/agents/stem-agent/docs/paper/validation/mcp-integration.json
+
+JSON report written to /codes/agents/stem-agent/docs/paper/validation/mcp-integration.json

@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-09-10T23:30:49.969Z",
+  "pilot": false,
+  "node": "v24.4.0",
+  "platform": "linux",
+  "requests": 24192,
+  "evaluationTasks": 144,
+  "sourceHashes": {
+    "examples/environmental/agent.mjs": "1a42fea537c570a7e27a6279e3902950ce8af7b1cca8b1f37c25bbdaf0b7c172",
+    "experiments/environmental/prepare_data.py": "f85017b70c79b9f58e8553c52dd983ee506138c30404fdf3e0cf67d09cda03fc",
+    "experiments/environmental/run.mjs": "06b95dd2990df83be5f1f45996b1d372bc6d7d72b1146e657acfe7959caf71e5",
+    "experiments/environmental/evaluator.mjs": "c968132c311c409af1632663dd8fb4d131bc2758798fb7faf34b3873b78b893a",
+    "experiments/environmental/analyze.py": "d778e764e251f72225eba2289ebe8152fbccc10068928e7f7d167e63f9f94cba",
+    "experiments/environmental/protocol.json": "e3288731442c44b216cb3d1bcd2e1d46855fc2fa4ab06a234dd0cd9b53a23607",
+    "packages/agent-core/src/skills/validated-workflows.ts": "a81bc3cdbc00f80ec683df2ec1167d8d1108bfed2bdc70dc561935ca259eec3c",
+    "packages/agent-core/src/execution/execution-engine.ts": "1927945ad50eda415044263ea534778f184077644b77d2a5cde77ed3cfeea4fd",
+    "packages/agent-core/src/orchestrator.ts": "9c618e9b60b55667d4c50593768cf2aa1762a80261fde70696e9b95069d28352",
+    "packages/standard-interface/src/rest/rest-router.ts": "fea18fcc84361b6bd9aa2cd56d6970f8a16c32a050e7035e2a7041912e1b6c15",
+    "packages/standard-interface/src/a2a/a2a-handler.ts": "a58e2cf6075492fad4e7e7a506c68b6c05ea6e53beed0eaaaeb53e5a98666551",
+    "packages/standard-interface/src/ag-ui/ag-ui-handler.ts": "e79af66566f4eee8dbb31fdc19de065ad3dc8ae0b6f9fb1f9b3f285e3714c9e2",
+    "package-lock.json": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c"
+  },
+  "dataHashes": {
+    "observations.json": "d0e7e72a593b41f8970d15b82791308d6e5cd21961a0d9a9010341c912352f18",
+    "oracle.json": "6a1704452bb25e3ddc789612862c0c44f5633c21b3e79cf7ec13246d880dbd7d",
+    "tasks.json": "3661133fdb1ddf3f97896e85f96d516d3f5fe2b7429d4862a5cfa3a942755b69"
+  },
+  "modelCalls": 0,
+  "protocolVersions": {
+    "a2a": "local legacy tasks/send adapter",
+    "agui": "repository event schema",
+    "rest": "v1"
+  },
+  "sourceMetadataUpdates": [
+    {
+      "recordedAt": "2026-09-11T14:45:59.789196+00:00",
+      "file": "package-lock.json",
+      "previousSha256": "feaff97a27eb752a413e79327fd9d14539ca3134ba6f30fb24cb9598be1f3789",
+      "currentSha256": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c",
+      "change": "First-party Apache-2.0 metadata only",
+      "dependencyResolutionsUnchanged": true,
+      "measurementsRerun": false
+    }
+  ]
+}

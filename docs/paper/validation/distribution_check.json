@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-09-11T14:51:06.959210+00:00",
+  "verification_mode": "licensing_metadata_repack",
+  "archive_sha256": "1a3907e067d14193a8fa3126a6539a5c150245679ecd593a36a13499c56218b6",
+  "archive_bytes": 2272079,
+  "source_checksums_verified": true,
+  "software_license": "Apache-2.0",
+  "official_license_included": true,
+  "unchanged_runtime_data_and_result_files": 240,
+  "dependency_resolutions_unchanged": true,
+  "runtime_equivalent_to_reproduced_archive": true,
+  "tests_rerun": false,
+  "experiments_rerun": false,
+  "reproduction_basis": {
+    "checked_at_utc": "2026-09-10T23:35:29.813893+00:00",
+    "source_checksums_verified": true,
+    "package_counts_match": true,
+    "source_manifest_matches": true,
+    "totals": {
+      "files": 50,
+      "tests": 592,
+      "passed": 592,
+      "failed": 0,
+      "pending": 0
+    },
+    "tests_success": true,
+    "environmental_requests": 24192,
+    "environmental_outcomes_and_work_match": true,
+    "success": true,
+    "archive_sha256": "e9f7d2f2bcae146ab50176f1d745c4764d4c6e4bb8268d570f330a5ca5c91ddb",
+    "archive_bytes": 2262032,
+    "source_revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
+    "fresh_dependency_install": true,
+    "git_metadata_present": false
+  },
+  "metadata_equivalence_evidence": "docs/paper/validation/license_update.json",
+  "original_reproduction_summary": "docs/paper/validation/distribution_summary.json",
+  "success": true,
+  "scope": "Current archive integrity and license-only equivalence to the previously reproduced runtime; original test and experiment timestamps are preserved."
+}

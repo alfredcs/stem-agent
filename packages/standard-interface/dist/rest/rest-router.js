@@ -189,7 +189,7 @@ export function restRouter(deps) {
                 "Cache-Control": "no-cache",
                 "Connection": "keep-alive",
             });
-            for await (const response of agent.stream(taskId, agentMessage)) {
+            for await (const response of agent.stream(taskId, agentMessage, req.principal ?? null)) {
                 res.write(`data: ${JSON.stringify(response)}\n\n`);
             }
             res.write("data: [DONE]\n\n");

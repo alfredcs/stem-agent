@@ -190,7 +190,8 @@ describe("StemAgent", () => {
       await agent.getSkillManager().registerPlugin({
         name: "greet",
         description: "Reply to greetings",
-        trigger: { intentPatterns: ["hello", "hi"], domains: [], entityTypes: [] },
+        // Triggers match the perceived intent, not raw message wording.
+        trigger: { intentPatterns: ["conversation"], domains: [], entityTypes: [] },
         toolChain: [],
         steps: ["Respond with a friendly greeting"],
         maturity: "committed",

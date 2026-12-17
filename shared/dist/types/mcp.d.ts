@@ -1,9 +1,9 @@
 import { z } from "zod";
-export declare const MCPTransport: z.ZodEnum<["stdio", "sse"]>;
+export declare const MCPTransport: z.ZodEnum<["stdio", "sse", "streamable-http"]>;
 export type MCPTransport = z.infer<typeof MCPTransport>;
 export declare const MCPServerConfigSchema: z.ZodObject<{
     name: z.ZodString;
-    transport: z.ZodEnum<["stdio", "sse"]>;
+    transport: z.ZodEnum<["stdio", "sse", "streamable-http"]>;
     command: z.ZodOptional<z.ZodString>;
     args: z.ZodDefault<z.ZodArray<z.ZodString, "many">>;
     url: z.ZodOptional<z.ZodString>;
@@ -12,7 +12,7 @@ export declare const MCPServerConfigSchema: z.ZodObject<{
     env: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>;
 }, "strip", z.ZodTypeAny, {
     name: string;
-    transport: "stdio" | "sse";
+    transport: "stdio" | "sse" | "streamable-http";
     args: string[];
     capabilities: string[];
     autoConnect: boolean;
@@ -21,7 +21,7 @@ export declare const MCPServerConfigSchema: z.ZodObject<{
     url?: string | undefined;
 }, {
     name: string;
-    transport: "stdio" | "sse";
+    transport: "stdio" | "sse" | "streamable-http";
     command?: string | undefined;
     args?: string[] | undefined;
     url?: string | undefined;
@@ -67,6 +67,8 @@ export declare const MCPToolSchema: z.ZodObject<{
         required?: boolean | undefined;
     }>, "many">>;
     serverName: z.ZodString;
+    inputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    outputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
 }, "strip", z.ZodTypeAny, {
     name: string;
     description: string;
@@ -77,6 +79,8 @@ export declare const MCPToolSchema: z.ZodObject<{
         required: boolean;
     }[];
     serverName: string;
+    inputSchema?: Record<string, unknown> | undefined;
+    outputSchema?: Record<string, unknown> | undefined;
 }, {
     name: string;
     description: string;
@@ -87,6 +91,8 @@ export declare const MCPToolSchema: z.ZodObject<{
         description?: string | undefined;
         required?: boolean | undefined;
     }[] | undefined;
+    inputSchema?: Record<string, unknown> | undefined;
+    outputSchema?: Record<string, unknown> | undefined;
 }>;
 export type MCPTool = z.infer<typeof MCPToolSchema>;
 export declare const MCPToolResultSchema: z.ZodObject<{
@@ -117,13 +123,13 @@ export declare const MCPResourceSchema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     name: string;
     uri: string;
-    mimeType?: string | undefined;
     description?: string | undefined;
+    mimeType?: string | undefined;
 }, {
     name: string;
     uri: string;
-    mimeType?: string | undefined;
     description?: string | undefined;
+    mimeType?: string | undefined;
 }>;
 export type MCPResource = z.infer<typeof MCPResourceSchema>;
 /** Interface that the MCP Integration Layer exposes to upper layers. */

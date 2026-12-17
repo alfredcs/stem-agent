@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="gGw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gMem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="gMcp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="gDiff" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gCaller" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0abfc"/><stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Callers -->
+  <g filter="url(#sh)">
+    <rect x="60" y="110" width="190" height="280" rx="16" fill="#fdf4ff" stroke="#d946ef" stroke-width="1.5"/>
+  </g>
+  <text x="155" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#86198f">Callers</text>
+  <g font-size="12" fill="#1e293b">
+    <rect x="80" y="160" width="150" height="42" rx="8" fill="url(#gCaller)"/>
+    <text x="155" y="186" text-anchor="middle" font-weight="600" fill="#fff">Agents (A2A)</text>
+    <rect x="80" y="216" width="150" height="42" rx="8" fill="url(#gCaller)"/>
+    <text x="155" y="242" text-anchor="middle" font-weight="600" fill="#fff">Web UI (AG-UI / A2UI)</text>
+    <rect x="80" y="272" width="150" height="42" rx="8" fill="url(#gCaller)"/>
+    <text x="155" y="298" text-anchor="middle" font-weight="600" fill="#fff">Commerce (UCP / AP2)</text>
+    <rect x="80" y="328" width="150" height="42" rx="8" fill="url(#gCaller)"/>
+    <text x="155" y="354" text-anchor="middle" font-weight="600" fill="#fff">MCP clients</text>
+  </g>
+
+  <!-- async Learn -->
+  <rect x="75" y="405" width="160" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="155" y="425" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">async Learn</text>
+
+  <!-- Gateway -->
+  <g filter="url(#sh)">
+    <rect x="300" y="110" width="260" height="180" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  </g>
+  <rect x="318" y="128" width="224" height="34" rx="8" fill="url(#gGw)"/>
+  <text x="430" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Unified Gateway</text>
+  <text x="430" y="182" text-anchor="middle" font-size="11" fill="#1e3a8a">IAM · rate-limit · audit · correlation</text>
+  <g font-size="11" fill="#1e293b">
+    <rect x="318" y="198" width="70" height="26" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="353" y="216" text-anchor="middle">A2A</text>
+    <rect x="394" y="198" width="70" height="26" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="429" y="216" text-anchor="middle">AG-UI</text>
+    <rect x="470" y="198" width="72" height="26" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="506" y="216" text-anchor="middle">A2UI</text>
+    <rect x="356" y="232" width="70" height="26" rx="6" fill="#e0e7ff" stroke="#818cf8"/>
+    <text x="391" y="250" text-anchor="middle">UCP</text>
+    <rect x="432" y="232" width="70" height="26" rx="6" fill="#e0e7ff" stroke="#818cf8"/>
+    <text x="467" y="250" text-anchor="middle">AP2</text>
+  </g>
+
+  <!-- Agent Core -->
+  <g filter="url(#sh)">
+    <rect x="300" y="315" width="600" height="170" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  </g>
+  <rect x="318" y="333" width="564" height="34" rx="8" fill="url(#gCore)"/>
+  <text x="600" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agent Core — 8-phase cognitive pipeline</text>
+  <g font-size="11.5" fill="#1e293b">
+    <rect x="322" y="385" width="86" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="365" y="405" text-anchor="middle" font-weight="600">Perceive</text>
+    <rect x="414" y="385" width="86" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="457" y="405" text-anchor="middle" font-weight="600">Adapt</text>
+    <rect x="506" y="385" width="110" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="561" y="405" text-anchor="middle" font-weight="600">MatchSkills</text>
+    <rect x="622" y="385" width="116" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="680" y="405" text-anchor="middle" font-weight="600">Reason/Plan</text>
+    <rect x="744" y="385" width="86" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="787" y="405" text-anchor="middle" font-weight="600">Execute</text>
+    <rect x="836" y="385" width="46" height="30" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="859" y="405" text-anchor="middle" font-weight="600">Fmt</text>
+  </g>
+  <g font-size="11" fill="#4c1d95">
+    <rect x="322" y="427" width="260" height="46" rx="8" fill="#fff" stroke="#c4b5fd"/>
+    <text x="452" y="447" text-anchor="middle" font-weight="600">Caller Profiler (21 dims, EMA)</text>
+    <text x="452" y="463" text-anchor="middle" fill="#6b21a8">10 self-tunable behavior parameters</text>
+    <rect x="598" y="427" width="284" height="46" rx="8" fill="#fff" stroke="#c4b5fd"/>
+    <text x="740" y="447" text-anchor="middle" font-weight="600">Strategy selector</text>
+    <text x="740" y="463" text-anchor="middle" fill="#6b21a8">ReAct · Reflexion · Debate · CoT</text>
+  </g>
+
+  <!-- Memory (left bottom) -->
+  <g filter="url(#sh)">
+    <rect x="300" y="510" width="280" height="150" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  </g>
+  <rect x="318" y="528" width="244" height="32" rx="8" fill="url(#gMem)"/>
+  <text x="440" y="549" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">Memory (ATLAS)</text>
+  <g font-size="11" fill="#065f46">
+    <rect x="318" y="572" width="116" height="28" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+    <text x="376" y="590" text-anchor="middle">Episodic</text>
+    <rect x="444" y="572" width="118" height="28" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+    <text x="503" y="590" text-anchor="middle">Semantic</text>
+    <rect x="318" y="608" width="116" height="28" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+    <text x="376" y="626" text-anchor="middle">Procedural</text>
+    <rect x="444" y="608" width="118" height="28" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+    <text x="503" y="626" text-anchor="middle">User ctx</text>
+  </g>
+
+  <!-- MCP tools (right bottom) -->
+  <g filter="url(#sh)">
+    <rect x="620" y="510" width="280" height="150" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  </g>
+  <rect x="638" y="528" width="244" height="32" rx="8" fill="url(#gMcp)"/>
+  <text x="760" y="549" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">MCP Tool Layer</text>
+  <g font-size="11" fill="#78350f">
+    <rect x="638" y="572" width="116" height="28" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="696" y="590" text-anchor="middle">DB / Vector</text>
+    <rect x="764" y="572" width="118" height="28" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="823" y="590" text-anchor="middle">APIs</text>
+    <rect x="638" y="608" width="116" height="28" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="696" y="626" text-anchor="middle">Files / Search</text>
+    <rect x="764" y="608" width="118" height="28" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="823" y="626" text-anchor="middle">Vertical tools</text>
+  </g>
+
+  <!-- Differentiation Layer (right side cross-cutting) -->
+  <g filter="url(#sh)">
+    <rect x="940" y="110" width="200" height="550" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  </g>
+  <rect x="958" y="128" width="164" height="34" rx="8" fill="url(#gDiff)"/>
+  <text x="1040" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Differentiation</text>
+  <g font-size="11.5" fill="#7c2d12">
+    <rect x="958" y="178" width="164" height="34" rx="8" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="1040" y="200" text-anchor="middle" font-weight="600">Domain Personas</text>
+    <rect x="958" y="220" width="164" height="34" rx="8" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="1040" y="242" text-anchor="middle" font-weight="600">Skills (crystallized)</text>
+    <rect x="958" y="262" width="164" height="34" rx="8" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="1040" y="284" text-anchor="middle" font-weight="600">Rules / Guardrails</text>
+    <rect x="958" y="304" width="164" height="34" rx="8" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="1040" y="326" text-anchor="middle" font-weight="600">MCP config</text>
+    <text x="1040" y="368" text-anchor="middle" font-size="11" fill="#9a3412">parameterizes</text>
+    <text x="1040" y="384" text-anchor="middle" font-size="11" fill="#9a3412">gateway · core ·</text>
+    <text x="1040" y="400" text-anchor="middle" font-size="11" fill="#9a3412">memory · tools</text>
+    <rect x="958" y="430" width="164" height="220" rx="8" fill="#fff" stroke="#fdba74" stroke-dasharray="4 3"/>
+    <text x="1040" y="452" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">Persona templates</text>
+    <text x="1040" y="476" text-anchor="middle" font-size="11">SRE</text>
+    <text x="1040" y="496" text-anchor="middle" font-size="11">Finance</text>
+    <text x="1040" y="516" text-anchor="middle" font-size="11">AI research</text>
+    <text x="1040" y="536" text-anchor="middle" font-size="11" fill="#b91c1c">Healthcare (HIPAA)</text>
+    <text x="1040" y="556" text-anchor="middle" font-size="11" fill="#b91c1c">Legal (A–C priv.)</text>
+    <text x="1040" y="586" text-anchor="middle" font-size="10.5" fill="#7c2d12" font-style="italic">typed forbiddenTopics</text>
+    <text x="1040" y="602" text-anchor="middle" font-size="10.5" fill="#7c2d12" font-style="italic">+ toolAllowlist</text>
+    <text x="1040" y="618" text-anchor="middle" font-size="10.5" fill="#7c2d12" font-style="italic">contract</text>
+  </g>
+
+  <!-- Flows -->
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <!-- callers -> gateway -->
+    <path d="M 250 200 L 298 200"/>
+    <path d="M 250 237 L 298 237"/>
+    <path d="M 250 293 L 298 245"/>
+    <!-- gateway -> core -->
+    <path d="M 430 290 L 430 315"/>
+    <!-- core -> memory -->
+    <path d="M 440 485 L 440 508"/>
+    <!-- core -> mcp -->
+    <path d="M 760 485 L 760 508"/>
+    <!-- memory <-> core back -->
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4">
+    <path d="M 460 508 L 460 487"/>
+    <path d="M 780 508 L 780 487"/>
+  </g>
+
+  <!-- async Learn feedback: Agent Core -> async Learn -> Memory (orthogonal) -->
+  <g stroke="#ea580c" stroke-width="2" fill="none" marker-end="url(#arrowDashed)" stroke-dasharray="5 4">
+    <!-- Agent Core (left edge) -> async Learn (right edge) -->
+    <path d="M 300 421 L 235 421"/>
+    <!-- async Learn (bottom) -> Memory (top) -->
+    <path d="M 155 437 L 155 540 L 300 540"/>
+  </g>
+
+  <!-- Differentiation parameterizes arrows -->
+  <g stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#arrowDashed)" stroke-dasharray="3 3" opacity="0.85">
+    <path d="M 940 200 L 562 200"/>
+    <path d="M 940 405 L 902 405"/>
+    <path d="M 940 585 L 902 585"/>
+  </g>
+
+</svg>

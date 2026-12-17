@@ -1,0 +1,22 @@
+{
+  "status": "revised_materials_pending_author_declarations",
+  "target": "https://www.jelsciences.com/online-submission",
+  "manuscript_revised": true,
+  "environmental_experiment_completed": true,
+  "public_preprint_disclosed": true,
+  "preprint_replacement_posted": false,
+  "journal_submitted": false,
+  "public_release_pushed": false,
+  "pending": [
+    "Author contributions, funding, conflicts, and final coauthor approval",
+    "Employer/institutional release requirements",
+    "Status of EMNLP drafts and any concurrent submission",
+    "Current journal article type, format, fees, preprint and assistance policies",
+    "Public release/archive and author posting of aligned arXiv replacement"
+  ],
+  "runtime_source_revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
+  "local_release_tag": "paper-env-2026-09-11",
+  "software_license": "Apache-2.0",
+  "author_affiliations_and_emails_confirmed": true,
+  "confirmations_recorded_on": "2026-09-11"
+}

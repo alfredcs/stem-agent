@@ -1,7 +1,9 @@
 import type { IStemAgent, IMCPManager, IMemoryManager, AgentMessage, AgentResponse, AgentCard, DomainPersona } from "@stem-agent/shared";
 import type { AgentCoreConfig } from "./config.js";
 import type { Principal } from "@stem-agent/shared";
+import type { ILLMClient } from "./llm/index.js";
 import { SkillManager } from "./skills/index.js";
+import type { WorkflowHandler } from "./skills/validated-workflows.js";
 /**
  * StemAgent — the main agent orchestrator.
  *
@@ -12,6 +14,7 @@ import { SkillManager } from "./skills/index.js";
  * `IMCPManager` and `IMemoryManager` interfaces.
  */
 export declare class StemAgent implements IStemAgent {
+    private readonly options;
     private readonly config;
     private readonly mcp;
     private readonly memoryManager;
@@ -28,7 +31,10 @@ export declare class StemAgent implements IStemAgent {
     private tools;
     private toolNames;
     private initialized;
-    constructor(config: AgentCoreConfig, mcpManager: IMCPManager, memoryManager: IMemoryManager, persona?: DomainPersona);
+    constructor(config: AgentCoreConfig, mcpManager: IMCPManager, memoryManager: IMemoryManager, persona?: DomainPersona, options?: {
+        workflowHandler?: WorkflowHandler;
+        llmClient?: ILLMClient;
+    });
     /** Access the domain persona (if differentiated). */
     getPersona(): DomainPersona | undefined;
     /** Initialize the agent: connect MCP servers and discover tools. */
@@ -39,13 +45,13 @@ export declare class StemAgent implements IStemAgent {
      * Process a message through the full pipeline:
      * Perceive -> Adapt -> Reason -> Plan -> Execute -> Learn.
      */
-    process(taskId: string, message: AgentMessage, _principal?: Principal | null): Promise<AgentResponse>;
+    process(taskId: string, message: AgentMessage, principal?: Principal | null): Promise<AgentResponse>;
     /**
      * Stream partial responses after each pipeline phase.
      * Yields an AgentResponse after Perception, Reasoning, Planning,
      * and Execution.
      */
-    stream(taskId: string, message: AgentMessage): AsyncIterable<AgentResponse>;
+    stream(taskId: string, message: AgentMessage, principal?: Principal | null): AsyncIterable<AgentResponse>;
     /** Access the skill manager for plugin registration/removal. */
     getSkillManager(): SkillManager;
     /** Return the agent card describing this agent's capabilities. */
@@ -73,6 +79,8 @@ export declare class StemAgent implements IStemAgent {
      * means "all discovered tools are permitted" (the generic-agent default).
      */
     private filterToolsByPersona;
+    private executionToolScope;
+    private qualifyPlan;
     /** Update utility scores for all retrieved memories based on outcome reward. */
     private updateRetrievedUtilities;
     /**

@@ -1,0 +1,5 @@
+
+> @stem-agent/memory-system@0.1.1 test
+> vitest run --reporter=json --outputFile=/codes/agents/stem-agent/docs/paper/validation/memory-system.json
+
+JSON report written to /codes/agents/stem-agent/docs/paper/validation/memory-system.json

@@ -1,0 +1,113 @@
+{
+  "recorded_at_utc": "2026-09-11T14:45:59.789196+00:00",
+  "kind": "First-party software-license metadata and author-contact confirmation",
+  "software_license": "Apache-2.0",
+  "license_text_source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "license_text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "evidence_base_commit": "e518eacf4e2478af7c21226414606c3341fb01f3",
+  "runtime_source_revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
+  "original_test_manifest_sha256": "58228b5b2a1ed0095fea9ee105ce3ce302081725bd108a2d9c8d75b063659ddd",
+  "current_distribution_manifest_sha256": "ba7f9e51b4fb0cb87e0dec625acc2eaf1f2c28f10e62a8e8109cc3c237c8359b",
+  "package_metadata_changes": [
+    {
+      "path": "package.json",
+      "previous_sha256": "59ab191cf0da879b95fcb82f4c9a2764b6d54854412aca031c27cc3cf06997cb",
+      "current_sha256": "d31454eb7ec214323960e523ae377ee8ff25abd96837543f0ffd67d282aa2299",
+      "content_excluding_license_sha256": "eb5674e054d5db81b1e6eef3a57f9a5b4ad540b51a56395503b3c24f9fe54821"
+    },
+    {
+      "path": "shared/package.json",
+      "previous_sha256": "96be2b1b06e034e26cc8b3aeb0886d35e1ba1de1ffa4f865c7b3ccacaa2ce264",
+      "current_sha256": "7935ae334a57a3b1f1f6476b67c19d4f85ea5b9885a10f1d3c1add65ed4755a4",
+      "content_excluding_license_sha256": "5c0197b898cb8a0688a7068803dcbb05f9d05ac771c2b14ed253712ccfe0b2c3"
+    },
+    {
+      "path": "packages/agent-core/package.json",
+      "previous_sha256": "6adcd4af3f979d2d96b82eebef292d5979bb8e652fa7b4852875221fceaf76b3",
+      "current_sha256": "f1d904aafc67fcf58ea7a340e44425de7006bdd97fdca1e52ecc64d7b61a8944",
+      "content_excluding_license_sha256": "1bb6cd001fa75dbed2d3b3d37fd51e231c95708af0eebc40f478e1598e7a76b5"
+    },
+    {
+      "path": "packages/caller-layer/package.json",
+      "previous_sha256": "c54b3df1d91f62dc5b6beef98f5488d64418ccb6e2a444d028e776238acd3229",
+      "current_sha256": "f7472a21b954c67b2d4bc7f43131ecf7a7a939d7b282237e8478e3fd4bf911b0",
+      "content_excluding_license_sha256": "a4887d9dc8e799d2e62d5424453f47a89b441344fba5904a51efda7984d26510"
+    },
+    {
+      "path": "packages/mcp-integration/package.json",
+      "previous_sha256": "cc3e2e917e44e5e24ac16903fe31b381c7548ac34a2ed1483a828f051a08a123",
+      "current_sha256": "8c94cb7dd02ab48f7f349d4d18520fa3f49dc7fc43b77f5587f6ff2c976b817b",
+      "content_excluding_license_sha256": "688d6eb2da6f63f1b594983d5da02c9efcbf47072ff8bdbf69fbe865c26c397b"
+    },
+    {
+      "path": "packages/mcp-server/package.json",
+      "previous_sha256": "4d1562bfc13ab16a40221d377cb5e6cba5d6f74485615d0727e1788f804d629b",
+      "current_sha256": "ea3c202da67f81d6117c5c2069c6c363d23b8bd13cfb7c505fde7d6f98c395d6",
+      "content_excluding_license_sha256": "85f17199a2951d8adf2570379dc099da6d03e9e57b4d9f88cc44d08b0cfb3f86"
+    },
+    {
+      "path": "packages/memory-system/package.json",
+      "previous_sha256": "61deef03e7ac92326e9955f1ec6b1a10d5f7cf95d5d0bb87d7ae8849beb489aa",
+      "current_sha256": "93ea52dd27941bb8b26d2e526767f0ee17470b889c8b3e5591fd3f9b6b6466e7",
+      "content_excluding_license_sha256": "2cb28fa559229e28fe88955c456e722cf810e97188c6f5469b1d1d12a2db66cc"
+    },
+    {
+      "path": "packages/standard-interface/package.json",
+      "previous_sha256": "633778daf31be570be1db5afff648bd3972e8ef79bb548713b684215919d8b60",
+      "current_sha256": "4ad26f363db44a3d7c900883e867a8b7b5d76b3ab2d242e5ce236f9f7fd03578",
+      "content_excluding_license_sha256": "d162bf651858361c37d3771ecd4ca9ab43a6a0cb40ed8f3eeb2e8e0d481d046a"
+    }
+  ],
+  "lockfile": {
+    "previous_sha256": "feaff97a27eb752a413e79327fd9d14539ca3134ba6f30fb24cb9598be1f3789",
+    "current_sha256": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c",
+    "equivalent_except_first_party_license": true,
+    "normalized_content_sha256": "5daf574d2eb4e3b3a3a8731d50237e8e737df940a14ef7e4130f95ff4bc9c049"
+  },
+  "changed_manifest_entries": [
+    {
+      "path": "packages/agent-core/package.json",
+      "previous_sha256": "6adcd4af3f979d2d96b82eebef292d5979bb8e652fa7b4852875221fceaf76b3",
+      "current_sha256": "f1d904aafc67fcf58ea7a340e44425de7006bdd97fdca1e52ecc64d7b61a8944"
+    },
+    {
+      "path": "packages/caller-layer/package.json",
+      "previous_sha256": "c54b3df1d91f62dc5b6beef98f5488d64418ccb6e2a444d028e776238acd3229",
+      "current_sha256": "f7472a21b954c67b2d4bc7f43131ecf7a7a939d7b282237e8478e3fd4bf911b0"
+    },
+    {
+      "path": "packages/mcp-integration/package.json",
+      "previous_sha256": "cc3e2e917e44e5e24ac16903fe31b381c7548ac34a2ed1483a828f051a08a123",
+      "current_sha256": "8c94cb7dd02ab48f7f349d4d18520fa3f49dc7fc43b77f5587f6ff2c976b817b"
+    },
+    {
+      "path": "packages/mcp-server/package.json",
+      "previous_sha256": "4d1562bfc13ab16a40221d377cb5e6cba5d6f74485615d0727e1788f804d629b",
+      "current_sha256": "ea3c202da67f81d6117c5c2069c6c363d23b8bd13cfb7c505fde7d6f98c395d6"
+    },
+    {
+      "path": "packages/memory-system/package.json",
+      "previous_sha256": "61deef03e7ac92326e9955f1ec6b1a10d5f7cf95d5d0bb87d7ae8849beb489aa",
+      "current_sha256": "93ea52dd27941bb8b26d2e526767f0ee17470b889c8b3e5591fd3f9b6b6466e7"
+    },
+    {
+      "path": "packages/standard-interface/package.json",
+      "previous_sha256": "633778daf31be570be1db5afff648bd3972e8ef79bb548713b684215919d8b60",
+      "current_sha256": "4ad26f363db44a3d7c900883e867a8b7b5d76b3ab2d242e5ce236f9f7fd03578"
+    },
+    {
+      "path": "package.json",
+      "previous_sha256": "59ab191cf0da879b95fcb82f4c9a2764b6d54854412aca031c27cc3cf06997cb",
+      "current_sha256": "d31454eb7ec214323960e523ae377ee8ff25abd96837543f0ffd67d282aa2299"
+    },
+    {
+      "path": "package-lock.json",
+      "previous_sha256": "feaff97a27eb752a413e79327fd9d14539ca3134ba6f30fb24cb9598be1f3789",
+      "current_sha256": "9e31994f457bf4687d84f569db1382b7172198d699f701f5ac13ab35e00fb81c"
+    }
+  ],
+  "all_other_manifest_entries_unchanged": true,
+  "tests_rerun": false,
+  "experiments_rerun": false,
+  "interpretation": "Runtime code, dependency resolutions, data, and measured results are unchanged. Original execution timestamps are retained; distribution hashes include the licensed metadata."
+}

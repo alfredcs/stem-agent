@@ -103,6 +103,8 @@ export class InMemorySkillRegistry implements ISkillRegistry {
         score += overlap.length;
       }
 
+      // Relevance is an eligibility condition, never supplied by maturity.
+      if (score <= 0) continue;
       // Maturity bonus
       if (skill.maturity === "mature") score += 2;
       else if (skill.maturity === "committed") score += 1;
@@ -247,11 +249,14 @@ export class SkillManager {
    */
   async matchSkills(perception: PerceptionResult): Promise<Skill[]> {
     const entityTypes = perception.entities.map((e) => e.type);
-    return this.registry.match(
+    const matches = await this.registry.match(
       perception.intent,
       perception.domain,
       entityTypes,
     );
+    const complexity = { simple: 0, medium: 1, complex: 2 };
+    return matches.filter((skill) => !skill.trigger.minComplexity
+      || complexity[perception.complexity] >= complexity[skill.trigger.minComplexity]);
   }
 
   // ---- Invocation (Skill → Plan) ----------------------------------------
@@ -383,7 +388,7 @@ export class SkillManager {
     // Group episodes by their primary action
     const byAction = new Map<string, Episode[]>();
     for (const ep of episodes) {
-      const key = ep.actions.sort().join("+");
+      const key = [...ep.actions].sort().join("+");
       if (!byAction.has(key)) byAction.set(key, []);
       byAction.get(key)!.push(ep);
     }

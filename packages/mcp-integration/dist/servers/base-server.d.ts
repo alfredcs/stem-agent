@@ -13,6 +13,9 @@ export declare abstract class BaseMCPServer {
     protected readonly logger: Logger;
     private readonly tools;
     private running;
+    private readonly ajv;
+    private readonly ajv2020;
+    private compileSchema;
     constructor(config: MCPServerConfig, logger?: Logger);
     /** The unique name of this server (from config). */
     get name(): string;
@@ -42,7 +45,10 @@ export declare abstract class BaseMCPServer {
      * Register a tool that this server provides.
      * Called during {@link initialize}.
      */
-    protected registerTool(name: string, description: string, parameters: MCPToolParameter[], handler: ToolHandler): void;
+    protected registerTool(name: string, description: string, parameters: MCPToolParameter[], handler: ToolHandler, schemas?: {
+        inputSchema?: Record<string, unknown>;
+        outputSchema?: Record<string, unknown>;
+    }): void;
     /**
      * Subclasses override this to register tools and set up resources.
      * Called once by {@link start}.

@@ -1,0 +1,27 @@
+\begin{algorithm}[htbp]
+\caption{Dependency-scoped workflow admission and execution}
+\label{alg:pipeline}
+\begin{algorithmic}[1]
+\REQUIRE Workflow $w$, request $q$, environment versions $e$, scope $s$, verifier $v$, calibration set $C$
+\ENSURE Execution result with an admission decision and replay evidence
+\STATE Check task kind, input schema, dependency versions, and current tool capabilities
+\STATE Form key $K(w,e,s,v,C)$ from the workflow's declared dependencies
+\IF{an accepted record exists for $K$}
+\STATE Reuse the record
+\ELSE
+\STATE Execute each calibration task using explicit input and predecessor-output bindings
+\STATE Record execution success and the independent verifier verdict separately
+\IF{any calibration task fails execution or verification}
+\STATE Return rejection; the application may recompile and validate a replacement
+\ELSE
+\STATE Store an accepted record under $K$
+\ENDIF
+\ENDIF
+\STATE Execute the admitted workflow with current request inputs and capabilities
+\STATE Revoke its cached record if execution fails
+\STATE Return the result and record the admission decision, replay count, and step outcomes
+\end{algorithmic}
+\begingroup\small
+\noindent The application returns on rejected admission. Failed calibration records remain in the audit log but are not cached as admissible. A matching key identifies prior evidence; it does not certify correctness for every future input or detect undeclared service changes.
+\endgroup
+\end{algorithm}

@@ -1,0 +1,33 @@
+# Keep the build context small and deterministic.
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Local environment & secrets — never ship into the image.
+.env
+.env.*
+!env.example
+
+# Local-only artifacts
+*.log
+*.pid
+coverage
+.DS_Store
+
+# Docs / examples aren't needed at runtime
+docs
+examples
+scripts
+deploy
+
+# Notebook checkpoints
+**/.ipynb_checkpoints
+
+# Python caches (examples/ directory)
+**/__pycache__

@@ -1,0 +1,99 @@
+{
+  "recorded_at_utc": "2026-09-10T23:35:09.465352+00:00",
+  "revision": "cca9e684c67635ec0b862a9ee00bbb124ecc0baf",
+  "revision_source": "source-distribution record",
+  "node": "v24.4.0",
+  "npm": "11.4.2",
+  "vitest": "vitest/3.2.4 linux-x64 node-v24.4.0",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "logical_cpus_visible": 48,
+  "environment": "Provider credentials and region settings removed; no-op/mocked inference.",
+  "scope": "Component tests and one official-SDK MCP integration check. Environmental benchmark results are recorded separately.",
+  "snapshot_identity": "The source-manifest hashes, rather than the baseline revision alone, identify the tested snapshot.",
+  "source_manifest_sha256": "58228b5b2a1ed0095fea9ee105ce3ce302081725bd108a2d9c8d75b063659ddd",
+  "workspaces": [
+    {
+      "package": "mcp-integration",
+      "exit_code": 0,
+      "files": 9,
+      "tests": 67,
+      "passed": 67,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 3.225
+    },
+    {
+      "package": "memory-system",
+      "exit_code": 0,
+      "files": 11,
+      "tests": 153,
+      "passed": 153,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 1.321
+    },
+    {
+      "package": "agent-core",
+      "exit_code": 0,
+      "files": 8,
+      "tests": 100,
+      "passed": 100,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 1.478
+    },
+    {
+      "package": "standard-interface",
+      "exit_code": 0,
+      "files": 14,
+      "tests": 113,
+      "passed": 113,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 1.622
+    },
+    {
+      "package": "caller-layer",
+      "exit_code": 0,
+      "files": 4,
+      "tests": 43,
+      "passed": 43,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 1.271
+    },
+    {
+      "package": "mcp-server",
+      "exit_code": 0,
+      "files": 4,
+      "tests": 116,
+      "passed": 116,
+      "failed": 0,
+      "pending": 0,
+      "failed_suites": 0,
+      "report_success": true,
+      "wall_seconds": 1.221
+    }
+  ],
+  "build_exit_code": 0,
+  "wall_seconds_including_build": 20.071,
+  "totals": {
+    "files": 50,
+    "tests": 592,
+    "passed": 592,
+    "failed": 0,
+    "pending": 0
+  },
+  "success": true
+}

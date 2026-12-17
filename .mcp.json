@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "stem-agent-generic": {
+      "command": "node",
+      "args": ["dist/mcp-entrypoint.js"],
+      "env": {}
+    },
+    "stem-agent-finance": {
+      "command": "node",
+      "args": ["dist/mcp-entrypoint.js"],
+      "env": {
+        "DOMAIN_PERSONA": "domains/finance/persona.json"
+      }
+    },
+    "stem-agent-sre": {
+      "command": "node",
+      "args": ["dist/mcp-entrypoint.js"],
+      "env": {
+        "DOMAIN_PERSONA": "domains/sre/persona.json"
+      }
+    }
+  }
+}

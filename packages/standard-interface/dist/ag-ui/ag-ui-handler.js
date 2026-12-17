@@ -83,6 +83,7 @@ export class AGUIHandler {
             contentType: "text/plain",
             metadata: { threadId, runId, aguiState: state },
             sessionId: threadId,
+            callerId: principal?.id,
             timestamp: Date.now(),
         };
         // RUN_STARTED
@@ -94,7 +95,7 @@ export class AGUIHandler {
         });
         const taskId = uuidv4();
         let lastResponse;
-        for await (const chunk of this.agent.stream(taskId, message)) {
+        for await (const chunk of this.agent.stream(taskId, message, principal)) {
             lastResponse = chunk;
             const phase = chunk.metadata?.phase ?? "unknown";
             this.emitPhaseEvents(chunk, phase, emit);
@@ -121,6 +122,11 @@ export class AGUIHandler {
             });
         }
         // RUN_FINISHED
+        emit({
+            type: AGUIEventType.STATE_SNAPSHOT,
+            snapshot: { workflowStatus: lastResponse?.status ?? "failed" },
+            timestamp: Date.now(),
+        });
         emit({
             type: AGUIEventType.RUN_FINISHED,
             threadId,

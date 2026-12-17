@@ -1,0 +1,570 @@
+{
+  "checked_at": "2026-09-10",
+  "scope": "Metadata and publication-record verification; not peer review of source claims",
+  "records": [
+    {
+      "name": "reasoning_memory",
+      "url": "https://export.arxiv.org/api/query?id_list=2201.11903,2210.03629,2303.11366,2309.02427,2305.16291,2308.08155",
+      "status": 200,
+      "records": [
+        {
+          "title": "Cognitive Architectures for Language Agents",
+          "comment": "v3 is TMLR camera ready version. 19 pages of main content, 5 figures. The first two authors contributed equally, order decided by coin flip. A CoALA-based repo of recent work on language agents: https://github.com/ysymyth/awesome-language-agents",
+          "journal": "",
+          "doi": ""
+        },
+        {
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "comment": "",
+          "journal": "",
+          "doi": ""
+        },
+        {
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "comment": "v3 is the ICLR camera ready version with some typos fixed. Project site with code: https://react-lm.github.io",
+          "journal": "",
+          "doi": ""
+        },
+        {
+          "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+          "comment": "Project website and open-source codebase: https://voyager.minedojo.org/",
+          "journal": "",
+          "doi": ""
+        },
+        {
+          "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "comment": "v4 contains a few additional experiments",
+          "journal": "",
+          "doi": ""
+        },
+        {
+          "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+          "comment": "43 pages (10 pages for the main text, 3 pages for references, and 30 pages for appendices)",
+          "journal": "",
+          "doi": ""
+        }
+      ]
+    },
+    {
+      "name": "park_doi",
+      "url": "https://api.crossref.org/works/10.1145/3586183.3606763",
+      "status": 200,
+      "record": {
+        "title": [
+          "Generative Agents: Interactive Simulacra of Human Behavior"
+        ],
+        "container-title": [
+          "Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              29
+            ]
+          ]
+        },
+        "DOI": "10.1145/3586183.3606763",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-5036-4409",
+            "authenticated-orcid": false,
+            "given": "Joon Sung",
+            "family": "Park",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Computer Science Department, Stanford University, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0004-0781-926X",
+            "authenticated-orcid": false,
+            "given": "Joseph",
+            "family": "O'Brien",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Computer Science Department, Stanford University, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9421-7128",
+            "authenticated-orcid": false,
+            "given": "Carrie Jun",
+            "family": "Cai",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Google, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1436-9223",
+            "authenticated-orcid": false,
+            "given": "Meredith Ringel",
+            "family": "Morris",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Google Research, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0458-6139",
+            "authenticated-orcid": false,
+            "given": "Percy",
+            "family": "Liang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Computer Science Department, Stanford University, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-8020-9434",
+            "authenticated-orcid": false,
+            "given": "Michael S.",
+            "family": "Bernstein",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Computer Science Department, Stanford University, United States"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "workflow",
+      "url": "https://proceedings.mlr.press/v267/wang25bx.html",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "Agent Workflow Memory"
+        ],
+        [
+          "author",
+          "Zora Zhiruo Wang"
+        ],
+        [
+          "author",
+          "Jiayuan Mao"
+        ],
+        [
+          "author",
+          "Daniel Fried"
+        ],
+        [
+          "author",
+          "Graham Neubig"
+        ]
+      ],
+      "title": [
+        "Agent Workflow Memory"
+      ]
+    },
+    {
+      "name": "epa_policy",
+      "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "status": 200,
+      "metadata": [],
+      "title": [
+        "EPA Disclaimers | US EPA"
+      ]
+    },
+    {
+      "name": "build_systems",
+      "url": "https://api.crossref.org/works/10.1145/3236774",
+      "status": 200,
+      "record": {
+        "title": [
+          "Build systems \u00e0 la carte"
+        ],
+        "container-title": [
+          "Proceedings of the ACM on Programming Languages"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              7,
+              30
+            ]
+          ]
+        },
+        "DOI": "10.1145/3236774",
+        "author": [
+          {
+            "given": "Andrey",
+            "family": "Mokhov",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Newcastle University, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Neil",
+            "family": "Mitchell",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Digital Asset, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Simon",
+            "family": "Peyton Jones",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Research, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "skillops",
+      "url": "https://arxiv.org/abs/2605.13716",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems"
+        ],
+        [
+          "author",
+          "Pu, Hongji"
+        ],
+        [
+          "author",
+          "Song, Xinyuan"
+        ],
+        [
+          "author",
+          "Zhao, Liang"
+        ],
+        [
+          "date",
+          "2026/05/13"
+        ]
+      ],
+      "title": [
+        "[2605.13716] SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems"
+      ]
+    },
+    {
+      "name": "contractskill",
+      "url": "https://arxiv.org/abs/2603.20340",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "ContractSkill: Repairable Contract-Based Skills for Multimodal Web Agents"
+        ],
+        [
+          "author",
+          "Lu, Zijian"
+        ],
+        [
+          "author",
+          "Zuo, Yiping"
+        ],
+        [
+          "author",
+          "Nie, Yupeng"
+        ],
+        [
+          "author",
+          "He, Xin"
+        ],
+        [
+          "author",
+          "Fan, Weibei"
+        ],
+        [
+          "author",
+          "Qi, Lianyong"
+        ],
+        [
+          "author",
+          "Jin, Shi"
+        ],
+        [
+          "date",
+          "2026/03/20"
+        ]
+      ],
+      "title": [
+        "[2603.20340] ContractSkill: Repairable Contract-Based Skills for Multimodal Web Agents"
+      ]
+    },
+    {
+      "name": "contract2tool",
+      "url": "https://arxiv.org/abs/2606.07904",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "Contract2Tool: Learning Preconditions and Effects for Reliable Tool-Augmented LLM Agents"
+        ],
+        [
+          "author",
+          "Babu, Rahul Suresh"
+        ],
+        [
+          "author",
+          "Iyer, Laxmipriya Ganesh"
+        ],
+        [
+          "date",
+          "2026/06/05"
+        ]
+      ],
+      "title": [
+        "[2606.07904] Contract2Tool: Learning Preconditions and Effects for Reliable Tool-Augmented LLM Agents"
+      ]
+    },
+    {
+      "name": "lifecycle",
+      "url": "https://arxiv.org/abs/2607.10113",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "Dynamic Agent Skills: A Lifecycle Survey and Taxonomy of Evolving Skill Libraries"
+        ],
+        [
+          "author",
+          "Li, Yubo"
+        ],
+        [
+          "date",
+          "2026/07/11"
+        ]
+      ],
+      "title": [
+        "[2607.10113] Dynamic Agent Skills: A Lifecycle Survey and Taxonomy of Evolving Skill Libraries"
+      ]
+    },
+    {
+      "name": "librarydrift",
+      "url": "https://arxiv.org/abs/2605.19576",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries"
+        ],
+        [
+          "author",
+          "Zhang, Xing"
+        ],
+        [
+          "author",
+          "Cui, Yanwei"
+        ],
+        [
+          "author",
+          "Wang, Guanghui"
+        ],
+        [
+          "author",
+          "Li, Ziyuan"
+        ],
+        [
+          "author",
+          "Qiu, Wei"
+        ],
+        [
+          "author",
+          "Zhu, Bing"
+        ],
+        [
+          "author",
+          "He, Peiyang"
+        ],
+        [
+          "date",
+          "2026/05/19"
+        ]
+      ],
+      "title": [
+        "[2605.19576] Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries"
+      ]
+    },
+    {
+      "name": "skillweaver",
+      "url": "https://arxiv.org/abs/2504.07079",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills"
+        ],
+        [
+          "author",
+          "Zheng, Boyuan"
+        ],
+        [
+          "author",
+          "Fatemi, Michael Y."
+        ],
+        [
+          "author",
+          "Jin, Xiaolong"
+        ],
+        [
+          "author",
+          "Wang, Zora Zhiruo"
+        ],
+        [
+          "author",
+          "Gandhi, Apurva"
+        ],
+        [
+          "author",
+          "Song, Yueqi"
+        ],
+        [
+          "author",
+          "Gu, Yu"
+        ],
+        [
+          "author",
+          "Srinivasa, Jayanth"
+        ],
+        [
+          "author",
+          "Liu, Gaowen"
+        ],
+        [
+          "author",
+          "Neubig, Graham"
+        ],
+        [
+          "author",
+          "Su, Yu"
+        ],
+        [
+          "date",
+          "2025/04/09"
+        ]
+      ],
+      "title": [
+        "[2504.07079] SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills"
+      ]
+    },
+    {
+      "name": "reliabilitybench",
+      "url": "https://arxiv.org/abs/2601.06112",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions"
+        ],
+        [
+          "author",
+          "Gupta, Aayush"
+        ],
+        [
+          "date",
+          "2026/01/03"
+        ]
+      ],
+      "title": [
+        "[2601.06112] ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions"
+      ]
+    },
+    {
+      "name": "layerrag",
+      "url": "https://arxiv.org/abs/2607.27353",
+      "status": 200,
+      "metadata": [
+        [
+          "title",
+          "LayerRAG-Bench: A Cross-Layer Reliability Benchmark for Agentic Retrieval-Augmented Generation"
+        ],
+        [
+          "author",
+          "Shams, Musa"
+        ],
+        [
+          "date",
+          "2026/07/29"
+        ]
+      ],
+      "title": [
+        "[2607.27353] LayerRAG-Bench: A Cross-Layer Reliability Benchmark for Agentic Retrieval-Augmented Generation"
+      ]
+    }
+  ]
+}

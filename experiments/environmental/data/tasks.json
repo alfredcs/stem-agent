@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "induction:06-001-0009-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0009-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0009-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0009-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0009-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0009-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0011-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0011-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0011-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0011-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0011-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0011-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0012-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0012-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0012-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0012-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0012-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0012-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0013-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0013-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0013-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0013-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0013-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0013-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0015-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0015-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0015-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0015-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-001-0015-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-001-0015-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-007-0008-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-007-0008-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-007-0008-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-007-0008-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "induction"
+  },
+  {
+    "id": "induction:06-007-0008-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-007-0008-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "induction"
+  },
+  {
+    "id": "validation:06-009-0001-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-009-0001-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-009-0001-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-009-0001-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-009-0001-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-009-0001-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-011-1002-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-011-1002-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-011-1002-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-011-1002-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-011-1002-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-011-1002-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-0002-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-0002-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-0002-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-0002-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-0002-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-0002-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-1004-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-1004-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-1004-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-1004-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-013-1004-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-013-1004-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-0011-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-0011-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-0011-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-0011-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-0011-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-0011-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-2009-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2009-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-2009-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2009-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "validation"
+  },
+  {
+    "id": "validation:06-019-2009-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2009-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "validation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-2016-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-2016-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5001-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5001-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-019-5025-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-019-5025-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0005-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0005-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-0007-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-0007-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-025-1003-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-025-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-0002-1:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-0002-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-027-1003-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-027-1003-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0010-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0010-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0018-1:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0018-1",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-029-0020-3:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-029-0020-3",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:01:mean",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:01:peak",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:01:exceedance",
+    "inputs": {
+      "month": "2024-01",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:04:mean",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:04:peak",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:04:exceedance",
+    "inputs": {
+      "month": "2024-04",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:07:mean",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:07:peak",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:07:exceedance",
+    "inputs": {
+      "month": "2024-07",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:10:mean",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "mean",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:10:peak",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "peak",
+    "split": "evaluation"
+  },
+  {
+    "id": "evaluation:06-031-0004-8:10:exceedance",
+    "inputs": {
+      "month": "2024-10",
+      "station": "06-031-0004-8",
+      "threshold": 10
+    },
+    "kind": "exceedance",
+    "split": "evaluation"
+  }
+]

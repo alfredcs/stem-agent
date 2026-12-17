@@ -64,7 +64,7 @@ async function main() {
   });
 
   // Parse MCP server configs from MCP_SERVERS env (JSON array)
-  // Format: [{"name":"arxiv","transport":"sse","url":"http://..."}]
+  // Format: [{"name":"arxiv","transport":"streamable-http","url":"http://..."}]
   let mcpConfigs: MCPServerConfig[] = [];
   if (process.env.MCP_SERVERS) {
     try {
@@ -79,7 +79,7 @@ async function main() {
   const mcpManager = new MCPManager({
     configs: mcpConfigs,
     serverFactory: async (cfg: MCPServerConfig): Promise<BaseMCPServer> => {
-      if (cfg.transport === "sse" && cfg.url) {
+      if ((cfg.transport === "streamable-http" || cfg.transport === "sse") && cfg.url) {
         return new RemoteMCPServer(cfg);
       }
       throw new Error(`Unsupported MCP transport "${cfg.transport}" for server "${cfg.name}"`);
